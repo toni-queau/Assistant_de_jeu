@@ -46,4 +46,53 @@ target_include_directories(assistant_jeu PRIVATE include)
 #################################################################
 
 
+## ACTIVATION DES TESTS ##
+
+enable_testing()
+
+find_package(GTest QUIET)
+if (NOT GTest_FOUND)
+	message(STATUS "Google Test not found, downloading…")
+	if (WIN32)
+		set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /MTd")
+		set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /MTd")
+	endif()
+	include(FetchContent)
+	FetchContent_Declare(
+		googletest
+		GIT_REPOSITORY https://github.com/google/googletest.git
+		GIT_TAG v1.14.0
+	)
+	FetchContent_MakeAvailable(googletest)
+	message(STATUS "Google Test fetched with success.")
+else()
+	message(STATUS "Google Test found")
+endif()
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
