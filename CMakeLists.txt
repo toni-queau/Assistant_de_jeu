@@ -18,23 +18,23 @@ include(GNUInstallDirs)
 ## GESTION DES SOURCES DU PROJET ##
 
 file(GLOB_RECURSE HEADERS
+	CONFIGURE_DEPENDS
 	"include/*.h"
 	"include/*.hh"
 	"include/*.hpp"
 	"include/*.hxx"
-	CONFIGURE_DEPENDS
 )
 file(GLOB_RECURSE SOURCES
+	CONFIGURE_DEPENDS
 	"src/*.c"
 	"src/*.cc"
 	"src/*.cpp"
 	"src/*.cxx"
-	CONFIGURE_DEPENDS
 )
 
 ## DEFINITION DES ELEMENTS DU PROJET ##
 
-add_executable(monprojet ${HEADERS} ${SOURCES})
+add_executable(assistant_jeu ${HEADERS} ${SOURCES})
 
 add_executable(up::assistant_jeu ALIAS assistant_jeu)
 
@@ -70,8 +70,11 @@ else()
 endif()
 
 ## COMPILATION DES TESTS ##
+set(TEST_SOURCES ${SOURCES})
 
-add_executable(tests_assistant tests/test_main.cpp ${HEADRES} ${SOURCES} ${OTHER_SOURCES})
+list(REMOVE_ITEM TEST_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/main.c")
+
+add_executable(tests_assistant tests/tests.cpp ${HEADERS} ${TEST_SOURCE})
 target_include_directories(tests_assistant PRIVATE include)
 target_link_libraries(tests_assistant PRIVATE GTest::gtest GTest::gtest_main)
 
