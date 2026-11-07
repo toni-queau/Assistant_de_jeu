@@ -54,7 +54,7 @@ find_package(GTest QUIET)
 if (NOT GTest_FOUND)
 	message(STATUS "Google Test not found, downloading…")
 	if (WIN32)
-		set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /MTd")
+		set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /MT")
 		set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /MTd")
 	endif()
 	include(FetchContent)
@@ -68,6 +68,22 @@ if (NOT GTest_FOUND)
 else()
 	message(STATUS "Google Test found")
 endif()
+
+## COMPILATION DES TESTS ##
+
+add_executable(tests_assistant tests/test_main.cpp ${HEADRES} ${SOURCES} ${OTHER_SOURCES})
+target_include_directories(tests_assistant PRIVATE include)
+target_link_libraries(tests_assistant PRIVATE GTest::gtest GTest::gtest_main)
+
+## PREPARATION DU RUNNER ##
+
+include(GoogleTest)
+gtest_discover_tests(tests_assistant)
+
+
+
+
+
 		
 
 
