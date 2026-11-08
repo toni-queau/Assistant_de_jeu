@@ -1,0 +1,41 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build   
+  image: ubuntu:24.04
+  script:
+    - apt update
+    - apt install build-essential gcc cmake git -y
+    - cmake -S . -B build
+    - cmake --build build
+  artifacts:       
+    paths:
+      - build/     
+    expire_in: 1 week
+
+test:
+  stage: test
+  image: ubuntu:24.04
+  script:
+    - apt update
+    - apt install cmake -y
+    - ctest --test-dir build --output-on-failure
+    - ./build/assistant_jeu
+
+deploy:
+  stage: deploy
+  image: ubuntu:24.04
+  script:
+    - apt update
+    - apt install build-essential cmake git -y
+    - cd build
+    - cpack -G TGZ
+  only:
+    - tags  
+  artifacts:
+    paths:
+      - build/*.tar.gz
+    expire_in: 1 week
