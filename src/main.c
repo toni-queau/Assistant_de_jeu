@@ -1,6 +1,6 @@
 #include <stdio.h>
+#include "../include/assistant.h"
 
 int main(void){
-        printf("Hello World !!\n");
-        return 0;
+acceuil();      
 }
