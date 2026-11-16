@@ -1,11 +1,13 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <jeux.h>
 
-void init_partieUno(T_partie *partie, int nb_joueurs)
+void init_partieUno()
 {
+    T_partie *partie;
     printf("combien y a t il de joueur ?");
 
     scanf("%d",&partie->nb_equipes);
@@ -16,11 +18,12 @@ void init_partieUno(T_partie *partie, int nb_joueurs)
     {
         char *nom = NULL;
 
-        printf("comment s'appelle le ieme joueur ?",i);
+        printf("comment s'appelle le %deme joueur ?",i);
 
         scanf("%s",nom);
 
-        partie->tab_equipes[i]->pseudo_equipe = nom;
+        *(partie->tab_equipes[i].pseudo_equipe) = strcpy(partie->tab_equipes[i].pseudo_equipe,nom);
+
     }
 
 

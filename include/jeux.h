@@ -17,17 +17,12 @@ typedef struct {
     int score;
 } T_joueur;
 
-typedef struct {
-    char pseudo_equipe[MAX_CHAR]; // = a pseudo si chaqu'un pour soi
-    T_joueur *joueurs;
-    int nb_joueurs;
-} T_equipe; //equipe de 1 pour les jeux sans equipe
 
 typedef struct {
     T_jeu jeu;
     int score_win;
-    T_equipe *tab_equipes;
-    int nb_equipes;
+    T_joueur *tab_joueur;
+    int nb_joueurs;
 } T_partie;
 
 
