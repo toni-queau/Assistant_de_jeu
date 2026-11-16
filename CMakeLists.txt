@@ -40,7 +40,7 @@ add_executable(up::assistant_jeu ALIAS assistant_jeu)
 
 target_include_directories(assistant_jeu PRIVATE include)
 
-#############A RAJOUTER QUAND SQL SERA PRET######################
+####################SI ON FAIT LE SQL############################
 #############find_package(SQLite3 REQUIRED)######################
 ##target_link_librairies(assistant_jeu PRIVATE SQLite::SQLite3)##
 #################################################################
