@@ -74,7 +74,7 @@ set(TEST_SOURCES ${SOURCES})
 
 list(REMOVE_ITEM TEST_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/main.c")
 
-add_executable(tests_assistant tests/tests.cpp ${HEADERS} ${TEST_SOURCE})
+add_executable(tests_assistant tests/tests.cpp ${HEADERS} ${TEST_SOURCES})
 target_include_directories(tests_assistant PRIVATE include)
 target_link_libraries(tests_assistant PRIVATE GTest::gtest GTest::gtest_main)
 
