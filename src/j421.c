@@ -1,7 +1,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include "j421.h"
-#include "assistant.h"
+#include "jeux.h"
 
 
 #define J421_SCORE_DEPART 0
@@ -10,43 +10,37 @@
 
 bool j421_init_partie(T_partie *partie,int nb_joueurs)
 {
-    if (nb_joueurs < J421_NB_JOUEURS_MIN) {
+    if (nb_joueurs < J421_NB_JOUEURS_MIN)
+    {
         return false;
     }
 
    partie -> jeu = JEU421;
    partie -> score_win = J421_SCORE_WIN;
-   partie->equipes = malloc(sizeof(T_equipe));
+   partie->tab_joueur = malloc(nb_joueurs * sizeof(T_joueur));
 
-   if (partie->equipes == NULL) {
+   if (partie->tab_joueur == NULL) 
+   {
     return false;
    }
 
-   partie->equipes->pseudo_equipe[0] = '\0';
-   partie->equipes->nb_joueurs = nb_joueurs;
-   partie->equipes->joueurs = malloc (nb_joueurs * sizeof(T_joueur));
-   
-   if (partie->equipes->joueurs == NULL) {
-    free(partie->equipes);
-    partie->equipes = NULL;
-    return false;
-   }
+   partie->nb_joueurs = nb_joueurs;
 
    for(int i = 0;  i < nb_joueurs; i++)
    {
-    partie->equipes->joueurs[i].pseudo[0] = '\0';
-    partie->equipes->joueurs[i].score = J421_SCORE_DEPART;
+    partie->tab_joueur[i].pseudo[0] = '\0';
+    partie->tab_joueur[i].score = J421_SCORE_DEPART;
    }
    return true;
 }
 
 bool j421_point_valide(int pt,T_partie *p,int joueur_choisi)
 {
-    if (joueur_choisi < 0 || joueur_choisi >= p->equipes->nb_joueurs )
+    if (joueur_choisi < 0 || joueur_choisi >= p->nb_joueurs)
     {
         return false;
     }
-    if (p->equipes->joueurs[joueur_choisi].score + pt < 0)
+    if (p->tab_joueur[joueur_choisi].score + pt < 0)
     {
         return false;
     }
@@ -59,13 +53,13 @@ bool j421_ajout_point(int pt,T_partie *p,int joueur_choisi)
     {
         return false;
     }
-    p->equipes->joueurs[joueur_choisi].score += pt;
+    p->tab_joueur[joueur_choisi].score += pt;
     return true;
 }
 
 bool j421_a_gagner(int pt,T_partie *p,int joueur_choisi)
 {
-if(pt < 0 && p->equipes->joueurs[joueur_choisi].score == p->score_win) {
+if(pt < 0 && p->tab_joueur[joueur_choisi].score == p->score_win) {
     return true;
 }
 return false;
@@ -73,10 +67,9 @@ return false;
 
 void j421_free_partie (T_partie *p)
  {
-    if(p->equipes != NULL)
+    if(p->tab_joueur != NULL)
     {
-        free(p->equipes->joueurs);
-        free(p->equipes);
-        p->equipes = NULL;
+        free(p->tab_joueur);
+        p->tab_joueur = NULL;
     }
 }
