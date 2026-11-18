@@ -26,13 +26,13 @@ T_partie *init_partieFlechettes(int nb_joueurs,T_joueur *tab_joueur)
 }
 
 
-void ajout_point(T_joueur *joueur, int nbpoint)
+void ajout_pointFlechettes(T_joueur *joueur, int nbpoint)
 {
-  joueur ->score += nbpoint;
+  joueur ->score -= nbpoint;
   
 }
 
-bool point_valide(int point)
+bool point_valideFlechettes(int point)
 {
     
     if (point > 0 && point < 61)
@@ -45,7 +45,7 @@ bool point_valide(int point)
     }
 }
 
-bool a_gagner(T_joueur *joueur)
+bool a_gagnerFlechettes(T_joueur *joueur)
 {
 if (joueur ->score == 0)
 {

@@ -26,16 +26,16 @@ T_partie *init_partieBataille (int nb_joueurs,T_joueur *tab_joueur)
 }
 
 
-void ajout_point(T_joueur *joueur, int nbpoint)
+void ajout_pointBataille(T_joueur *joueur, int nbpoint)
 {
   joueur ->score += nbpoint;
   
 }
 
-bool point_valide(int point)
+bool point_valideBataille(int point)
 {
     
-    if (point != 0 && point > -3 && point < 3)
+    if (point != 0)
     {
         return true;
     }
@@ -45,7 +45,7 @@ bool point_valide(int point)
     }
 }
 
-bool a_gagner(T_joueur *joueur)
+bool a_gagnerBataille(T_joueur *joueur)
 {
 if (joueur ->score >= 52)
 {

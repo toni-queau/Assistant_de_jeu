@@ -26,13 +26,13 @@ T_partie *init_partieTarot(int nb_joueurs,T_joueur *tab_joueur,int choix_point)
 }
 
 
-void ajout_point(T_joueur *joueur, int nbpoint)
+void ajout_pointTarot(T_joueur *joueur, int nbpoint)
 {
   joueur ->score += nbpoint;
   
 }
 
-bool point_valide(int point)
+bool point_valideTarot(int point)
 {
     
     if (point != 0)
@@ -45,7 +45,7 @@ bool point_valide(int point)
     }
 }
 
-bool a_gagner(T_joueur *joueur,T_partie *partie)
+bool a_gagnerTarot(T_joueur *joueur,T_partie *partie)
 {
 if (joueur ->score == partie ->score_win )
 {
