@@ -35,7 +35,7 @@ void ajout_point(T_joueur *joueur, int nbpoint)
 bool point_valide(int point)
 {
     
-    if (point != 1)
+    if (point != -1 || -2 || -3 || 1 || 2 || 3)
     {
         return true;
     }
