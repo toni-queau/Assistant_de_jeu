@@ -2,7 +2,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include "../include/jeux.h"
-void init_partie(int nb_joueurs,T_joueur *tab_joueur)
+T_partie *init_partieBataille (int nb_joueurs,T_joueur *tab_joueur)
 {
    T_partie *partie = malloc(sizeof(T_partie));
    partie -> jeu = BATAILLE;
@@ -18,8 +18,8 @@ void init_partie(int nb_joueurs,T_joueur *tab_joueur)
     partie ->tab_joueur[i].score = 0;
         
    }
-   free(partie ->tab_joueur);
-   free(partie);
+   
+   return partie;
   
   
 
@@ -28,14 +28,14 @@ void init_partie(int nb_joueurs,T_joueur *tab_joueur)
 
 void ajout_point(T_joueur *joueur, int nbpoint)
 {
-  joueur ->score = nbpoint;
+  joueur ->score += nbpoint;
   
 }
 
 bool point_valide(int point)
 {
     
-    if (point != -1 || -2 || -3 || 1 || 2 || 3)
+    if (point != 0 && point > -3 && point < 3)
     {
         return true;
     }
@@ -56,6 +56,13 @@ else
     return false;
 }
 }
+
+int main(int argc, char const *argv[])
+{
+    /* code */
+    return 0;
+}
+
 
 
 
