@@ -1,22 +1,41 @@
 #include <stdio.h>
 #include <stdbool.h>
-#include "jeux.h"
-
-void initPartieBataille(T_partie *partie,int nb_joueurs)
+#include <stdlib.h>
+#include "../include/jeux.h"
+void init_partie(int nb_joueurs,T_joueur *tab_joueur)
 {
+   T_partie *partie = malloc(sizeof(T_partie));
    partie -> jeu = BATAILLE;
    partie -> score_win = 52;
-   partie ->tab_equipes.nb_joueurs = nb_joueurs;
-   partie ->tab_equipes.joueurs = malloc(partie ->equipes.nb_joueurs * sizeof(T_joueur));
-   for(int i = 0; i < partie ->tab_equipes.nb_joueurs;i++)
+   partie -> nb_joueurs = nb_joueurs;
+
+
+   partie ->tab_joueur = malloc(partie ->nb_joueurs * sizeof(T_joueur));
+   for(int i = 0; i < partie ->nb_joueurs;i++)
    {
-       partie ->tab_equipes.joueurs[i].score = 52 / nb_joueurs;
+    
+    partie ->tab_joueur[i] = tab_joueur[i];
+    partie ->tab_joueur[i].score = 0;
+        
    }
+   free(partie ->tab_joueur);
+   free(partie);
+  
+  
+
 }
 
-bool point_valide(int pt)
+
+void ajout_point(T_joueur *joueur, int nbpoint)
 {
-    if (pt % 3 != 0)
+  joueur ->score = nbpoint;
+  
+}
+
+bool point_valide(int point)
+{
+    
+    if (point != 1)
     {
         return true;
     }
@@ -26,19 +45,18 @@ bool point_valide(int pt)
     }
 }
 
-void ajout_point(int pt,T_partie *p,int joueur_choisi)
+bool a_gagner(T_joueur *joueur)
 {
-    p -> tab_equipes.joueurs[joueur_choisi].score += pt;
-
-}
-
-bool a_gagner(int joueur_choisi,T_partie *p)
+if (joueur ->score >= 52)
 {
-if(p -> tab_equipes.joueurs[joueur_choisi].score == p ->score_win)
-{
-  return true;
+    return true;
 }
 else
-return false;
+{
+    return false;
 }
+}
+
+
+
 
