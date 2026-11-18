@@ -1,20 +1,17 @@
 #ifndef J421_H
 #define J421_H
-
-#include <stdbool.h>
 #include "jeux.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-bool j421_init_partie(T_partie *partie, int nb_joueurs);
-bool j421_point_valide(int pt,T_partie *p,int joueur_choisi);
-bool j421_ajout_point(int pt,T_partie *p,int joueur_choisi);
-bool j421_a_gagner(int pt,T_partie *p,int joueur_choisi);
-void j421_free_partie (T_partie *p);
+T_partie *init_partieJ421(int nb_joueurs,T_joueur *tab_joueur);
+bool point_valideJ421(int point);
+bool ajout_pointJ421(T_joueur *joueur, int nbpoint);
+bool a_gagnerJ421(T_joueur *joueur);
+
 
 #ifdef __cplusplus
 }
 #endif
-
 #endif

@@ -24,6 +24,8 @@ T_partie * init_partieUno(int nb_joueurs, T_joueur *tab_joueur)
         partie->tab_joueur[i].score = 0;
         printf("initilisationreussie du pseudo\n");
     }
+
+    return partie;
 }
 
 bool verifier_pointUno(int points)
