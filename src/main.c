@@ -16,10 +16,13 @@ int choix_jeux_UI()
         printf("1.Uno   2.Bataille  3.Belote\n\n4.Flechette   5.Tarot   6.Skyjo\n\n7.421\n\n");
 
         printf("Appuyer sur la tocuhe correspondate\n");
-        
-        scanf("%d",&key);
 
-        if(key < 1 || key > 7)
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+        
+        int n = scanf("%d",&key);
+
+        if(n != 1 || key < 1 || key > 7 )
         {
             printf("mauvaise saisie, recommencez\n");
         }
