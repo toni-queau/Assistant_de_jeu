@@ -60,6 +60,7 @@ if (NOT SQLite3_FOUND)
 	message(STATUS "SQLite3 fetched with success.")
 else()
 	message(STATUS "SQLite3 found")
+endif()
 
 ## ACTIVATION DES TESTS ##
 
