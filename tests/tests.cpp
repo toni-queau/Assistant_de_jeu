@@ -25,7 +25,7 @@ int compter(sqlite3 *db, char *sql) {
 		return -1;
 	}
 	if (sqlite3_step(st) == SQLITE_ROW) {
-		n = sqlite3_column_int (st, 0)
+		n = sqlite3_column_int (st, 0);
 	}
 	sqlite3_finalize(st);
 	return n;
@@ -57,8 +57,8 @@ TEST (J421Test, PrendreDesJetonsNeFaitPasGagner) {
 	T_partie *p = nouvelle_partie_421(2);
 	ASSERT_NE(p,nullptr);
 
-	ajout_pointJ421(p->tab_joueur[0],2);
-	ASSERT_EQ(p->tab_joueur[0].score,2)
+	ajout_pointJ421(&p->tab_joueur[0],2);
+	ASSERT_EQ(p->tab_joueur[0].score,2);
 	ASSERT_FALSE(a_gagnerJ421(&p->tab_joueur[0]));
 
 	liberer_partie(p);
@@ -68,7 +68,7 @@ TEST (J421Test, RevenirAZeroFaitGagner) {
 	T_partie *p = nouvelle_partie_421(2);
 	ASSERT_NE(p,nullptr);
 
-	ajout_pointJ421(&p->tab_joueur[0,2]);
+	ajout_pointJ421(&p->tab_joueur[0],2);
 	ajout_pointJ421(&p->tab_joueur[0],-2);
 
 	ASSERT_EQ(p->tab_joueur[0].score,0);

@@ -107,7 +107,6 @@ T_joueur *init_pseudo_joueur_UI(int nb_joueurs)
     return tab_pseudo;
 }
 
-
 void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
 {
     T_partie *p = init_partieFlechettes(nb_joueur,tab);
@@ -155,6 +154,46 @@ void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
 }
 
 
+void lancer_partie_UI(int nb_joueur,T_joueur *tab)
+{
+    switch(jeu){
+        case 3:
+        lancer_partieBelote(jeu, nb_joueur, tab_joueur);
+        break;
+
+        case 1:
+        lancer_partieUno(jeu, nb_joueur, tab_joueur);
+        break;
+
+        case 6:
+        lancer_partieSkyjo(jeu, nb_joueur, tab_joueur);
+        break;
+
+        case 2:
+        lancer_partieBataile(jeu, nb_joueur, tab_joueur);
+        break;
+
+        case 5:
+        lancer_partieTarot(jeu, nb_joueur, tab_joueur);
+        break;
+
+        case 7:
+        lancer_partieJeu421(jeu, nb_joueur, tab_joueur);
+        break;
+
+        case 4:
+        lancer_partieFlechette(jeu, nb_joueur, tab_joueur);
+        break;
+
+        default:
+        break;
+    }
+
+}
+
+*/
+
+
 int main(void){
     int n = choix_jeux_UI();
 
@@ -169,6 +208,9 @@ int main(void){
         printf(" nom[%d] : %s\n",i,tab_joueurs[i].pseudo);
     }
 
+   // LancerPartie(jeu, nb_joueur, tab_jueur);
     return 0;
    
 }
+
+*/
