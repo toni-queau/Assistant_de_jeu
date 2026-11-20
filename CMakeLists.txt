@@ -50,7 +50,7 @@ if (NOT SQLite3_FOUND)
 		URL https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip
 		DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 	)
-	FetchContent_MakeAvailable(sqlite3)
+	FetchContent_MakeAvailable(sqlite3
 	
 	add_library(sqlite3 STATIC "${sqlite3_SOURCE_DIR}/sqlite3.c")
 	target_include_directories(sqlite3 PUBLIC "${sqlite3_SOURCE_DIR}")
@@ -99,7 +99,6 @@ list(REMOVE_ITEM TEST_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/main.c")
 
 add_executable(tests_assistant tests/tests.cpp ${HEADERS} ${TEST_SOURCES})
 target_include_directories(tests_assistant PRIVATE include)
-target_link_libraries(tests_assistant PRIVATE GTest::gtest GTest::gtest_main)
 target_link_libraries(tests_assistant PRIVATE GTest::gtest GTest::gtest_main SQLite::SQLite3)
 ## PREPARATION DU RUNNER ##
 
