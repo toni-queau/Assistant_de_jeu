@@ -52,3 +52,35 @@ TEST (J421Test, PersonneGagneAuLancement){
 
 	liberer_partie(p);
 }
+
+TEST (J421Test, PrendreDesJetonsNeFaitPasGagner) {
+	T_partie *p = nouvelle_partie_421(2);
+	ASSERT_NE(p,nullptr);
+
+	ajout_pointJ421(p->tab_joueur[0],2);
+	ASSERT_EQ(p->tab_joueur[0].score,2)
+	ASSERT_FALSE(a_gagnerJ421(&p->tab_joueur[0]));
+
+	liberer_partie(p);
+}
+
+TEST (J421Test, RevenirAZeroFaitGagner) {
+	T_partie *p = nouvelle_partie_421(2);
+	ASSERT_NE(p,nullptr);
+
+	ajout_pointJ421(&p->tab_joueur[0,2]);
+	ajout_pointJ421(&p->tab_joueur[0],-2);
+
+	ASSERT_EQ(p->tab_joueur[0].score,0);
+	ASSERT_TRUE(a_gagnerJ421(&p->tab_joueur[0]));
+
+	liberer_partie(p);
+}
+
+TEST(J421Test, RetirerDesJetonsEstValide) {
+	ASSERT_TRUE(point_valideJ421(-2));
+}
+
+TEST(J421Test, MoinsDeDeuxJoueursRefuse) {
+	ASSERT_EQ(nouvelle_partie_421(1), nullptr);
+}
