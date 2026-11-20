@@ -40,11 +40,26 @@ add_executable(up::assistant_jeu ALIAS assistant_jeu)
 
 target_include_directories(assistant_jeu PRIVATE include)
 
-####################SI ON FAIT LE SQL############################
-#############find_package(SQLite3 REQUIRED)######################
-##target_link_librairies(assistant_jeu PRIVATE SQLite::SQLite3)##
-#################################################################
-
+## SQLITE ##
+find_package(SQLite3 QUIET)
+if (NOT SQLite3_FOUND)
+	message(STATUS "SQLite3 not found, downloading...")
+	FetchContent_Declare(
+		sqlite3
+		URL https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip
+	)
+	FetchContent_MakeAvailable(sqlite3)
+	
+	add_library(sqlite3 STATIC "${sqlite3_SOURCE_DIR}/sqlite3.c")
+	target_include_directories(sqlite3 PUBLIC "${sqlite3_SOURCE_DIR}")
+	
+	fin_package(Threads REQUIRED)
+	target_link_libraries(sqlite3 PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
+	
+	add_library(SQLite::SQLite3 ALIAS sqlite3)
+	message(STATUS "SQLite3 fetched with success.")
+else()
+	message(STATUS "SQLite3 found")
 
 ## ACTIVATION DES TESTS ##
 
@@ -52,7 +67,7 @@ enable_testing()
 
 find_package(GTest QUIET)
 if (NOT GTest_FOUND)
-	message(STATUS "Google Test not found, downloading…")
+	message(STATUS "Google Test not found, downloading...")
 	if (WIN32)
 		set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /MT")
 		set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} /MTd")
