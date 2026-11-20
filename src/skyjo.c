@@ -2,7 +2,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include "../include/jeux.h"
-#include "../inlude/skyjo.h"
+//#include "../inlude/skyjo.h"
 
 T_partie *init_partie_skyjo(int nb_joueurs,T_joueur *tab_joueur)
 {
@@ -41,7 +41,7 @@ bool points_valides(int nbPoints)
 
 bool a_gagner(T_joueur *joueur)
 {
-	if joueur->score >= 1000 {
+	if (joueur->score >= 1000) {
 		return true;
 	}else{
 		return false;

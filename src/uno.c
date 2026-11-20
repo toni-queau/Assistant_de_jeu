@@ -40,14 +40,14 @@ bool verifier_pointUno(int points)
 
 void ajout_pointUno(T_joueur *joueur,int points)
 {
-    if(verifier_point(points))
+    if(verifier_pointUno(points))
     {
         joueur->score += points;
     }
    // else //affiche_erreur_saisie_point_UI();
 }
 
-bool a_gagner(T_joueur *joueur)
+bool a_gagnerUno(T_joueur *joueur)
 {
     if(joueur->score >= 500)
     {
