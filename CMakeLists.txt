@@ -48,13 +48,14 @@ if (NOT SQLite3_FOUND)
 	FetchContent_Declare(
 		sqlite3
 		URL https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip
+		DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 	)
 	FetchContent_MakeAvailable(sqlite3)
 	
 	add_library(sqlite3 STATIC "${sqlite3_SOURCE_DIR}/sqlite3.c")
 	target_include_directories(sqlite3 PUBLIC "${sqlite3_SOURCE_DIR}")
 	
-	fin_package(Threads REQUIRED)
+	find_package(Threads REQUIRED)
 	target_link_libraries(sqlite3 PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
 	
 	add_library(SQLite::SQLite3 ALIAS sqlite3)
