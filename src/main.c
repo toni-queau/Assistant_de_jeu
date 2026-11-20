@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/jeux.h"
+#include "../include/flechettes.h"
 #include <stdlib.h>
 #include <stdbool.h>
 
@@ -107,6 +108,7 @@ T_joueur *init_pseudo_joueur_UI(int nb_joueurs)
     return tab_pseudo;
 }
 
+
 void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
 {
     T_partie *p = init_partieFlechettes(nb_joueur,tab);
@@ -154,35 +156,35 @@ void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
 }
 
 
-void lancer_partie_UI(int nb_joueur,T_joueur *tab)
+void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
 {
     switch(jeu){
         case 3:
-        lancer_partieBelote(jeu, nb_joueur, tab_joueur);
+        //lancer_partieBelote(nb_joueur, tab_joueur);
         break;
 
         case 1:
-        lancer_partieUno(jeu, nb_joueur, tab_joueur);
+        //lancer_partieUno(nb_joueur, tab_joueur);
         break;
 
         case 6:
-        lancer_partieSkyjo(jeu, nb_joueur, tab_joueur);
+        //lancer_partieSkyjo(nb_joueur, tab_joueur);
         break;
 
         case 2:
-        lancer_partieBataile(jeu, nb_joueur, tab_joueur);
+       // lancer_partieBataile(nb_joueur, tab_joueur);
         break;
 
         case 5:
-        lancer_partieTarot(jeu, nb_joueur, tab_joueur);
+       // lancer_partieTarot(nb_joueur, tab_joueur);
         break;
 
         case 7:
-        lancer_partieJeu421(jeu, nb_joueur, tab_joueur);
+      //  lancer_partieJeu421(nb_joueur, tab_joueur);
         break;
 
         case 4:
-        lancer_partieFlechette(jeu, nb_joueur, tab_joueur);
+        lancer_flechettes_UI(nb_joueur, tab_joueur);
         break;
 
         default:
@@ -191,7 +193,7 @@ void lancer_partie_UI(int nb_joueur,T_joueur *tab)
 
 }
 
-*/
+
 
 
 int main(void){
@@ -201,16 +203,21 @@ int main(void){
 
     printf("%d",n);
 
+    T_joueur *tab = init_pseudo_joueur_UI(n);
+
+    lancer_partie_UI(n,nb_joueurs,tab);
+
+    /*
     T_joueur *tab_joueurs = init_pseudo_joueur_UI(nb_joueurs);
 
     for(int i = 0; i < nb_joueurs; i++)
     {
         printf(" nom[%d] : %s\n",i,tab_joueurs[i].pseudo);
     }
+        */
 
    // LancerPartie(jeu, nb_joueur, tab_jueur);
     return 0;
    
 }
 
-*/

@@ -1,6 +1,7 @@
 #ifndef FLECHETTES_H
 #define FLECHETTES_H
 #include "jeux.h"
+#include <stdbool.h>
 
 #ifdef __cplusplus
 extern "C" {
