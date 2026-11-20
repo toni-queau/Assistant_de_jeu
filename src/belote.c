@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
+
 #include "../include/jeux.h"
 #include "../include/belote.h"
 
@@ -36,4 +37,3 @@ bool a_gagner_belote(T_joueur *equipe){
 		return false;
 	}
 }
-
