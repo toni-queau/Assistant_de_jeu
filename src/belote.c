@@ -5,7 +5,7 @@
 #include "../include/jeux.h"
 #include "../include/belote.h"
 
-T_partie *init_partieBelote(T_joueur *tab_equipes){ // 1 joueur = 1 equipe
+T_partie *init_partieBelote(int nb_joueurs, T_joueur *tab_equipes){ // 1 joueur = 1 equipe
 
 	T_partie *partie = malloc(sizeof(T_partie));
 	partie->jeu = BELOTE;
