@@ -63,6 +63,7 @@ if (NOT SQLite3_FOUND)
 else()
 	message(STATUS "SQLite3 found")
 endif()
+target_link_libraries(assistant_jeu PRIVATE SQLite::SQLite3)
 
 
 
@@ -99,7 +100,7 @@ list(REMOVE_ITEM TEST_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/main.c")
 add_executable(tests_assistant tests/tests.cpp ${HEADERS} ${TEST_SOURCES})
 target_include_directories(tests_assistant PRIVATE include)
 target_link_libraries(tests_assistant PRIVATE GTest::gtest GTest::gtest_main)
-
+target_link_libraries(tests_assistant PRIVATE GTest::gtest GTest::gtest_main SQLite::SQLite3)
 ## PREPARATION DU RUNNER ##
 
 include(GoogleTest)
