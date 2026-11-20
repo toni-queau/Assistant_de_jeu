@@ -29,7 +29,7 @@ T_partie *init_partieJ421(int nb_joueurs,T_joueur *tab_joueur)
    return partie;
 }
 
-bool point_valideBataille(int point)
+bool point_valideJ421(int point)
 {
     
     if (point < 0)
@@ -42,6 +42,7 @@ bool point_valideBataille(int point)
 bool ajout_pointJ421(T_joueur *joueur, int nbpoint)
 {
     joueur -> score += nbpoint;
+    return true;
 }
 
 bool a_gagnerJ421(T_joueur *joueur)
