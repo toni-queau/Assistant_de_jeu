@@ -1,13 +1,14 @@
 #ifndef BELOTE_H
 #define BELOTE_H
+#include <stdbool.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-T_partie *init_partie_belote(T_joueur *tab_equipes);
-void ajout_point_belote(T_joueur *equipe, int nbPoints);
-bool point_valide_belote(int points);
-bool a_gagner_belote(T_joueur *equipe);
+T_partie *init_partieBelote(T_joueur *tab_equipes);
+void ajout_pointBelote(T_joueur *equipe, int nbPoints);
+bool point_valideBelote(int points);
+bool a_gagnerBelote(T_joueur *equipe);
 
 #ifdef __cplusplus
 }
