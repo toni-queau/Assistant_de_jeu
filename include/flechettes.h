@@ -7,7 +7,7 @@ extern "C" {
 #endif
 T_partie *init_partieFlechettes(int nb_joueurs,T_joueur *tab_joueur);
 bool point_valideFlechettes(int point);
-bool ajout_pointFlechettes(T_joueur *joueur, int nbpoint);
+void ajout_pointFlechettes(T_joueur *joueur, int nbpoint);
 bool a_gagnerFlechettes(T_joueur *joueur);
 
 

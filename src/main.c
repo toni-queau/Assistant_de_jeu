@@ -144,8 +144,7 @@ void LancerPartie(int jeu, int nb_joueur, T_joueur *tab_joueur)
     }
 
 }
-
-*/
+    
 
 
 int main(void){
@@ -156,7 +155,9 @@ int main(void){
 
     T_joueur *tab_jueur = init_pseudo_joueur_UI(nb_joueur);
 
-   // LancerPartie(jeu, nb_joueur, tab_jueur);
+    LancerPartie(jeu, nb_joueur, tab_jueur);
     return 0;
    
 }
+
+*/
