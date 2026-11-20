@@ -14,6 +14,7 @@ message(STATUS "ASSISTANT_JEU_ENABLE_DEBUG = ${ASSISTANT_JEU_ENABLE_DEBUG}")
 message(STATUS "ASSISTANT_JEU_RECURSIVE = ${ASSISTANT_JEU_RECURSIVE}")
 
 include(GNUInstallDirs)
+include(FetchContent)
 
 ## GESTION DES SOURCES DU PROJET ##
 
@@ -62,7 +63,11 @@ else()
 	message(STATUS "SQLite3 found")
 endif()
 
+
+
 ## ACTIVATION DES TESTS ##
+
+
 
 enable_testing()
 
