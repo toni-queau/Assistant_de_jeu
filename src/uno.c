@@ -1,31 +1,79 @@
 #include <stdio.h>
 #include <stdbool.h>
-#include <stdlib.h>
 #include <string.h>
+#include <stdlib.h>
 
-#include <jeux.h>
+#include "../include/jeux.h"
 
-void init_partieUno()
+T_partie * init_partieUno(int nb_joueurs, T_joueur *tab_joueur)
 {
     T_partie *partie;
-    printf("combien y a t il de joueur ?");
+    partie = malloc(sizeof(T_partie));
 
-    scanf("%d",&partie->nb_equipes);
+    partie->nb_joueurs = nb_joueurs;
 
-    partie->tab_equipes = malloc(partie->nb_equipes * sizeof(T_equipe));
+    partie->tab_joueur = malloc(partie->nb_joueurs * sizeof(T_joueur));
+    
 
-    for(int i = 0; i < partie->nb_equipes)
+    partie->jeu = UNO;
+    partie->score_win = 500;
+
+    for(int i = 0; i < partie->nb_joueurs; i++)
     {
-        char *nom = NULL;
-
-        printf("comment s'appelle le %deme joueur ?",i);
-
-        scanf("%s",nom);
-
-        *(partie->tab_equipes[i].pseudo_equipe) = strcpy(partie->tab_equipes[i].pseudo_equipe,nom);
-
+        partie->tab_joueur[i] = tab_joueur[i];
+        partie->tab_joueur[i].score = 0;
+        printf("initilisationreussie du pseudo\n");
     }
 
-
-
+    return partie;
 }
+
+bool verifier_pointUno(int points)
+{
+    if(points > 0)
+    {
+        return true;
+    }
+
+    return false;
+}
+
+void ajout_pointUno(T_joueur *joueur,int points)
+{
+    if(verifier_point(points))
+    {
+        joueur->score += points;
+    }
+   // else //affiche_erreur_saisie_point_UI();
+}
+
+bool a_gagner(T_joueur *joueur)
+{
+    if(joueur->score >= 500)
+    {
+        return true;
+    }
+    
+    return false;
+}
+
+
+/*
+int main(void) {
+
+    T_joueur j1, j2;
+    strcpy(j2.pseudo,"toni");
+    strcpy(j1.pseudo,"tristan");
+
+    T_joueur tab[2];
+
+    tab[0] = j1;
+    tab[1] = j2;
+    init_partieUno(2,tab);
+
+    printf("%s\n",tab[0].pseudo);
+    printf("%s\n",tab[1].pseudo);
+    return 0;
+}
+
+*/

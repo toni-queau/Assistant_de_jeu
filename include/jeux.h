@@ -1,6 +1,5 @@
 #ifndef JEUX_H
 #define JEUX_H
-#define MAX_CHAR 10
 
 typedef enum { 
     BATAILLE,
@@ -24,7 +23,6 @@ typedef struct {
     T_joueur *tab_joueur;
     int nb_joueurs;
 } T_partie;
-
 
 
 #endif

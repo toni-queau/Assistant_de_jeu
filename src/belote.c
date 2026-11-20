@@ -1,69 +1,39 @@
 #include <stdio.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
-#include <jeux.h>
-#include <belote.h>
+#include "../include/jeux.h"
+#include "../include/belote.h"
 
+T_partie init_partie_belote(T_joueur *tab_equipes){ // 1 joueur = 1 equipe
 
-void initPartie(T_PartieBelote *partie){
-
+	T_partie *partie = malloc(sizeof(T_partie));
 	partie->jeu = BELOTE;
 	partie->score_win = 501;
-	partie->nb_equipes = 2;
+	partie->nb_joueur = 2; // 2 équipes
+	partie->tab_joueurs = malloc(2 * sizeof(T_equipes));
+	partie->tab_joueur[0] = tab_equipes[0];
+	partie->tab_joueur[0].score = 0;
+	partie->tab_joueur[1] = tab_equipes[1];
+	partie->tab_joueur[1].score = 0;	
+	
+	return partie;
+}
 
-	for (int i = 0; i<2; i++){
+void ajout_point_belote(T_joueur *equipe, int nbPoints){
 
-		partie->tab_equipes[i].nb_joueurs = 2;// nombre de joueurs par équipe (2)
+	equipe->score += nbPoints;
+	
+}
 
-		printf("Nom de l'équipe %d:\n", i+1);
-		scanf("%s", partie->tab_equipes[i].pseudo_equipe);
+bool point_valide_belote(int points){
+	// A COMPLETER voir regles 
+}
 
-		printf("Nom du premier joueur de l'équipe:\n");
-		scanf("%s", partie->tab_equipes[i].joueurs[0].pseudo );
-		partie->tab_equipes[i].joueurs[0].score = 0; // initialisation du score à 0 point du premier joueur
-
-
-		printf("Nom du deuxième joueur de l'équipe:\n");
-		scanf("%s", partie->tab_equipes[i].joueurs[1].pseudo );
-		partie->tab_equipes[i]->joueurs[1].score = 0; // initialisation du score à 0 point du second joueur
-
+bool a_gagner_belote(T_joueur *equipe){
+	if (equipe->score >= 501){
+		return true;
+	}else{
+		return false;
 	}
 }
-
-
-bool partieFinie(T_partieBelote *partie){
-	bool res = true;
-	for (int i=0; i < 2; i++){
-		if (partie->tab_equipe[i].joueurs[0].score <= partie->score_win){
-			return false;
-		}else{
-			if (partie->tab_equipe[i].joueurs[1].score <= partie->score_win){
-				return false;
-			}
-		}
-	}
-}
-
-void ajouterPoints(T_partieBelote *partie, int score1, int score2){
-	if (points >= 0 && (score1 + score2 >= 162)){
-		partie->tab_equipes[0].joueurs[0].score += score1;
-		partie->tab_equipes[0].joueurs[1].score += score1;
-		partie->tab_equipes[1].joueurs[0].score += score2;
-		partie->tab_equipes[1].joueurs[1].score += score2;
-	} 
-}
-
-void lancerPartie(){
-	T_partieBelote *partie;
-	initPartie(&partie);
-	verificationJoueur(&partie);
-	while(!partieFinie(&partie)){
-		
-	
-	}
-	
-	
-
-}
-	
-

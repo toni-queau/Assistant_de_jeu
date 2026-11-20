@@ -1,26 +1,16 @@
 #ifndef BELOTE_H
 #define BELOTE_H
-#define MAX_CHAR 10
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+T_partie init_partie_belote(T_joueur *tab_equipes);
+void ajout_point_belote(T_joueur *equipe, int nbPoints);
+bool point_valide_belote(int points);
+bool a_gagner_belote(T_joueur *equipe)
 
-typedef struct {
-    char pseudo_equipe[MAX_CHAR];
-    T_joueur *joueurs;
-    int nb_joueurs;
-}T_equipe;
-
-typedef struct {
-    T_jeu jeu;
-    int score_win;
-    T_equipe *tab_equipes;
-    int nb_equipes;
-} T_partieBelote;
-
-
-void initPartie(T_partie *partie);
-void partieFinie(T_partie *partie);
-void ajouterPoints(T_partie *partie);
-void 
-void lancerPartie();
+#ifdef __cplusplus
+}
+#endif
 
 #endif
