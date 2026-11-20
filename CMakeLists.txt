@@ -50,7 +50,7 @@ if (NOT SQLite3_FOUND)
 		URL https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip
 		DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 	)
-	FetchContent_MakeAvailable(sqlite3
+	FetchContent_MakeAvailable(sqlite3)
 	
 	add_library(sqlite3 STATIC "${sqlite3_SOURCE_DIR}/sqlite3.c")
 	target_include_directories(sqlite3 PUBLIC "${sqlite3_SOURCE_DIR}")
