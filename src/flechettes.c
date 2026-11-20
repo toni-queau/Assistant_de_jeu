@@ -25,18 +25,16 @@ T_partie *init_partieFlechettes(int nb_joueurs,T_joueur *tab_joueur)
   
 
 }
-void boucleFlechettes_UI()
-{
-    while(true)
-    {
-        
-    }
-}
+
+
+
+
 
 void ajout_pointFlechettes(T_joueur *joueur, int nbpoint)
 {
-  joueur ->score -= nbpoint;
-  
+  if (joueur->score - nbpoint >= 0) {
+        joueur->score -= nbpoint;
+    }
 }
 
 bool point_valideFlechettes(int point)
