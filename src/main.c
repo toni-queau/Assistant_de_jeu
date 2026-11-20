@@ -1,9 +1,8 @@
 #include <stdio.h>
 #include <string.h>
+#include "../include/jeux.h"
 #include <stdlib.h>
 #include <stdbool.h>
-#include "../include/jeux.h"
-
 
 // a faire fonction UI afficher la vicroire , demander le choix , affichage chaue fenetre dans main 
 int readInt(int min, int max)
@@ -98,6 +97,7 @@ T_joueur *init_joueurs(int nb_joueurs)
 }
 
 
+
 T_joueur *init_pseudo_joueur_UI(int nb_joueurs)
 {
     printf("quels sont les noms des joueurs/equipe ?\n");
@@ -107,56 +107,68 @@ T_joueur *init_pseudo_joueur_UI(int nb_joueurs)
     return tab_pseudo;
 }
 
-/*
-void LancerPartie(int jeu, int nb_joueur, T_joueur *tab_joueur)
+
+void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
 {
-    switch(jeu){
-        case 3:
-        lancer_partieBelote(jeu, nb_joueur, tab_joueur);
-        break;
-
-        case 1:
-        lancer_partieUno(jeu, nb_joueur, tab_joueur);
-        break;
-
-        case 6:
-        lancer_partieSkyjo(jeu, nb_joueur, tab_joueur);
-        break;
-
-        case 2:
-        lancer_partieBataile(jeu, nb_joueur, tab_joueur);
-        break;
-
-        case 5:
-        lancer_partieTarot(jeu, nb_joueur, tab_joueur);
-        break;
-
-        case 7:
-        lancer_partieJeu421(jeu, nb_joueur, tab_joueur);
-        break;
-
-        case 4:
-        lancer_partieFlechette(jeu, nb_joueur, tab_joueur);
-        break;
-
-        default:
-        break;
+    T_partie *p = init_partieFlechettes(nb_joueur,tab);
+    bool etat = true;
+    int choix;
+    int i = 0;
+    while(etat)
+    {
+    printf("score");
+    for(int j = 0; j < p ->nb_joueurs;j++ )
+    {
+        printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     }
+    printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
+    choix = readInt(1,3);
+    if (choix == 1)
+    {
+      printf("faite un choix entre 0 et 60");
+      int score = readInt(0,60);
+      if(point_valideFlechettes(score))
+      {
+      ajout_pointFlechettes(&p ->tab_joueur[i],score);
+      }
+      
 
+      if(a_gagnerFlechettes(&p ->tab_joueur[i]))
+      {
+        printf("le joueur %s a gagne !\n",p->tab_joueur[i].pseudo);
+        etat = false;
+        
+      }
+      i = i + 1;
+      if(i >= p->nb_joueurs)
+      {
+        i = 0;
+      }
+      
+    }
 }
+      free(p->tab_joueur);
+     free(p);
 
-*/
+
+    
+}
 
 
 int main(void){
-    
-    int jeu = choix_jeux_UI();
+    int n = choix_jeux_UI();
 
-    int nb_joueur = init_nombre_joueur_UI();
+    int nb_joueurs = init_nombre_joueur_UI();
 
-    T_joueur *tab_jueur = init_pseudo_joueur_UI(nb_joueur);
+    printf("%d",n);
 
-   // LancerPartie(jeu, nb_joueur, tab_jueur);
+    T_joueur *tab_joueurs = init_pseudo_joueur_UI(nb_joueurs);
+
+    for(int i = 0; i < nb_joueurs; i++)
+    {
+        printf(" nom[%d] : %s\n",i,tab_joueurs[i].pseudo);
+    }
+
     return 0;
    
 }
