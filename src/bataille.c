@@ -38,6 +38,9 @@ void ajout_pointBataille(T_joueur *joueur, int nbpoint)
     {
         joueur->score = 0; 
     }
+    if(joueur->score >52) {
+        joueur->score =52;
+    }
 }
     
   

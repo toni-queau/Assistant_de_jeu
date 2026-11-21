@@ -6,6 +6,9 @@
 
 T_partie *init_partieTarot(int nb_joueurs,T_joueur *tab_joueur,int choix_point)
 {
+    if (choix_point != 500 && choix_point != 1000) {
+        return NULL;
+    }
    T_partie *partie = malloc(sizeof(T_partie));
    partie -> jeu = TAROT;
    partie -> score_win = choix_point;

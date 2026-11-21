@@ -490,6 +490,10 @@ void lancer_tarot_UI(int nb_joueur,T_joueur *tab)
 		score_win = 1000;
 	}
     	T_partie *p = init_partieTarot(nb_joueur, tab, score_win);
+        if (p == NULL) {
+            printf("Impossible de lancer la partie.\n");
+            return ;
+        }
     	bool etat = true;
     	int choix;
     	int i = 0;
