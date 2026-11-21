@@ -16,7 +16,7 @@ T_partie *init_partieBataille (int nb_joueurs,T_joueur *tab_joueur)
    {
     
     partie ->tab_joueur[i] = tab_joueur[i];
-    partie ->tab_joueur[i].score = 0;
+    partie ->tab_joueur[i].score = 52/partie ->nb_joueurs;
         
    }
    
@@ -33,11 +33,13 @@ void ajout_pointBataille(T_joueur *joueur, int nbpoint)
     {
         joueur->score += nbpoint;
     }
+  
     else
     {
         joueur->score = 0; 
     }
 }
+    
   
 
 

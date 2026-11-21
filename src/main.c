@@ -4,6 +4,8 @@
 #include "../include/flechettes.h"
 #include "../include/bataille.h"
 #include "../include/belote.h"
+#include "../include/skyjo.h"
+#include "../include/sauvegarde.h"
 #include <stdlib.h>
 #include <stdbool.h>
 
@@ -65,11 +67,11 @@ int choix_jeux_UI()
 
     printf("A quelle jeu jouez-vous ?\n\n");
 
-    printf("1.Uno   2.Bataille  3.Belote\n\n4.Flechette   5.Tarot   6.Skyjo\n\n7.421\n\n");
+    printf("1.Uno   2.Bataille  3.Belote\n\n4.Flechette   5.Tarot   6.Skyjo\n\n7.421 8.charger\n\n");
 
     printf("Appuyer sur la tocuhe correspondate\n");
 
-    key = readInt(1,7);
+    key = readInt(1,8);
 
     return key;
 }
@@ -111,12 +113,21 @@ T_joueur *init_pseudo_joueur_UI(int nb_joueurs)
 }
 
 
-void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
+void lancer_flechettes_UI(int nb_joueur,T_joueur *tab,bool charger)
 {
-    T_partie *p = init_partieFlechettes(nb_joueur,tab);
+   T_partie *p ;
     bool etat = true;
     int choix;
     int i = 0;
+    if (charger)
+    {
+    p = charger_partie("sauvegarde.bin");
+    }
+else
+   {
+    p = init_partieFlechettes(nb_joueur, tab);
+   }
+   
     while(etat)
     {
     printf("score");
@@ -124,7 +135,7 @@ void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
     {
         printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     }
-    printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
+    printf("joueur %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder)\n",p->tab_joueur[i].pseudo);
     choix = readInt(1,3);
     if (choix == 1)
     {
@@ -149,6 +160,11 @@ void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
       }
       
     }
+     if (choix == 2)
+      {
+        sauvegarder_partie(p,"sauvegarde.bin");
+        printf("partie sauvegarder");
+      }
 }
       free(p->tab_joueur);
      free(p);
@@ -157,12 +173,20 @@ void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
     
 }
 
-void lancer_bataille_UI(int nb_joueur,T_joueur *tab)
+void lancer_bataille_UI(int nb_joueur,T_joueur *tab,bool charger)
 {
-    T_partie *p = init_partieBataille(nb_joueur,tab);
+    T_partie *p ;
     bool etat = true;
     int choix;
     int i = 0;
+       if (charger)
+    {
+    p = charger_partie("sauvegarde.bin");
+    }
+else
+   {
+    p = init_partieBataille(nb_joueur, tab);
+   }
     while(etat)
     {
     printf("score");
@@ -170,31 +194,39 @@ void lancer_bataille_UI(int nb_joueur,T_joueur *tab)
     {
         printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     }
-    printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
+    printf("joueur %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder)\n",p->tab_joueur[i].pseudo);
     choix = readInt(1,3);
     if (choix == 1)
     {
-      printf("faite un choix entre 1 et 3");
-      int score = readInt(1,3);
-      if(point_valideFlechettes(score))
+      printf("faite un choix entre -3 et 3");
+      int score = readInt(-3,3);
+      if(point_valideBataille(score))
       {
-      ajout_pointFlechettes(&p ->tab_joueur[i],score);
+      ajout_pointBataille(&p ->tab_joueur[i],score);
       }
       
 
-      if(a_gagnerFlechettes(&p ->tab_joueur[i]))
+      if(a_gagnerBataille(&p ->tab_joueur[i]))
       {
         printf("le joueur %s a gagne !\n",p->tab_joueur[i].pseudo);
         etat = false;
         
       }
-      i = i + 1;
+       i = i + 1;
       if(i >= p->nb_joueurs)
       {
         i = 0;
       }
-      
     }
+
+      if (choix == 2)
+      {
+        sauvegarder_partie(p,"sauvegarde.bin");
+        printf("partie sauvegarder");
+      }
+     
+      
+    
 }
       free(p->tab_joueur);
      free(p);
@@ -240,6 +272,78 @@ void lancer_belote_UI(int nb_joueur,T_joueur *tab)
      	free(p);
 }
         */
+void lancer_skyjo_UI(int nb_joueur,T_joueur *tab)
+{
+    	T_partie *p = init_partieSkyjo(nb_joueur,tab);
+    	bool etat = true;
+    	int choix;
+    	int i = 0;
+	while(etat){
+    
+    		printf("score");
+    		for(int j = 0; j < p->nb_joueurs ;j++ ){
+    			printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
+    		}
+    		printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
+    		choix = readInt(1,3);
+    		if (choix == 1){
+      			printf("faite un choix entre -24 et 144");
+      			int score = readInt(0,2);
+      			if(point_valideBelote(score)){
+      				ajout_pointBelote(&p ->tab_joueur[i],score);
+      			}
+      
+
+      			if(a_gagnerBelote(&p ->tab_joueur[i])){
+      				printf("l'equipe %s a gagnée !\n",p->tab_joueur[i].pseudo);
+        			etat = false;
+        
+      			}
+      			i = i + 1;
+      			if(i >= p->nb_joueurs){
+        			i = 0;
+      			}
+    		}
+     	}
+      	free(p->tab_joueur);
+     	free(p);
+}
+void lancer_partie_charger_UI(int jeu)
+{
+    switch(jeu){
+        case BELOTE:
+        //lancer_belote_UI(nb_joueur, tab_joueur);
+        break;
+
+        case UNO:
+        //lancer_partieUno(nb_joueur, tab_joueur);
+        break;
+
+        case SKYJO:
+        //lancer_partieSkyjo(nb_joueur, tab_joueur);
+        break;
+
+        case BATAILLE:
+        lancer_bataille_UI(0,NULL,true);
+        break;
+
+        case TAROT:
+       // lancer_partieTarot(nb_joueur, tab_joueur);
+        break;
+
+        case JEU421:
+      //  lancer_partieJeu421(p);
+        break;
+
+        case FLECHETTES:
+        lancer_flechettes_UI(0,NULL,true);
+        break;
+        
+
+        default:
+        break;
+    }
+}
 
 
 void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
@@ -258,7 +362,7 @@ void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
         break;
 
         case 2:
-        lancer_bataille_UI(nb_joueur, tab_joueur);
+        lancer_bataille_UI(nb_joueur, tab_joueur,false);
         break;
 
         case 5:
@@ -270,8 +374,9 @@ void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
         break;
 
         case 4:
-        lancer_flechettes_UI(nb_joueur, tab_joueur);
+        lancer_flechettes_UI(nb_joueur, tab_joueur,false);
         break;
+        
 
         default:
         break;
@@ -284,14 +389,26 @@ void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
 
 int main(void){
     int n = choix_jeux_UI();
+    if (n == 8)
+    {
+        T_partie *p = charger_partie("sauvegarde.bin");
+        if (p == NULL) {
+            printf("Aucune sauvegarde trouvee.\n");
+        }
+        int jeu = p->jeu;
+        lancer_partie_charger_UI(jeu); 
+    }
+    else
+    {
 
     int nb_joueurs = init_nombre_joueur_UI();
 
     printf("%d",n);
 
-    T_joueur *tab = init_pseudo_joueur_UI(n);
+    T_joueur *tab = init_pseudo_joueur_UI(nb_joueurs);
 
     lancer_partie_UI(n,nb_joueurs,tab);
+    }
 
     /*
     T_joueur *tab_joueurs = init_pseudo_joueur_UI(nb_joueurs);
