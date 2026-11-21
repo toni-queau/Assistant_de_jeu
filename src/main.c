@@ -38,9 +38,10 @@ char *readString()
     while(!goodString)
     {
         int c;
-        while ((c = getchar()) != '\n' && c != EOF);
         int n = scanf("%s",nom);
 
+        while ((c = getchar()) != '\n' && c != EOF);
+        
         if(n != 1)
         {
             printf("mauvaise saisie, recommencer\n");
@@ -152,32 +153,119 @@ void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
     
 }
 
+void lancer_belote_UI(int nb_joueurs,T_joueur *tab)
+{
+    	if (nb_joueurs != 2){
+    		nb_joueurs = 2;
+		printf("il ne peut y avoir que deux equipes.\n ");
+		
+		for(int i = 0; i < nb_joueurs; i++)
+    		{
+    			printf("Equipe %d:",i+1);
+        		char *pseudo = readString();
+        		strncpy(tab[i].pseudo,pseudo, MAX_CHAR -1); // pour '\0'
+			tab[i].pseudo[MAX_CHAR -1] = '\0';
+			
+        		free(pseudo);
+    		}
+	}
+	T_partie *p = init_partieBelote(nb_joueurs, tab);
+    	bool etat = true;
+    	int choix;
+    	int i = 0;
+	while(etat){
+    
+    		printf("score");
+    		for(int j = 0; j < p->nb_joueurs ;j++ ){
+    			printf("score equipe %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
+    		}
+    		printf("equipe %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
+    		choix = readInt(1,3);
+    		if (choix == 1){
+      			printf("faite un choix entre 0 et 272");
+      			int score = readInt(0,272);
+      			if(point_valideBelote(score)){
+      				ajout_pointBelote(&p ->tab_joueur[i],score);
+      			}
+      
+
+      			if(a_gagnerBelote(&p ->tab_joueur[i])){
+      				printf("l'equipe %s a gagnée !\n",p->tab_joueur[i].pseudo);
+        			etat = false;
+        
+      			}
+      			i = i + 1;
+      			if(i >= p->nb_joueurs){
+        			i = 0;
+      			}
+    		}
+     	}
+      	free(p->tab_joueur);
+     	free(p);
+}
+
+void lancer_skyjo_UI(int nb_joueur,T_joueur *tab)
+{
+    	T_partie *p = init_partieSkyjo(nb_joueur, tab);
+    	bool etat = true;
+    	int choix;
+    	int i = 0;
+	while(etat){
+    
+    		printf("score");
+    		for(int j = 0; j < p->nb_joueurs ;j++ ){
+    			printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
+    		}
+    		printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
+    		choix = readInt(1,3);
+    		if (choix == 1){
+      			printf("faite un choix entre -24 et 144");
+      			int score = readInt(-24,144);
+      			if(point_valideSkyjo(score)){
+      				ajout_pointSkyjo(&p ->tab_joueur[i],score);
+      			}
+      
+			int gagnant = partie_finie_skyjo(p);
+      			if(gagnant != -1){
+      				printf("le joueur %s a gagnée !\n",p->tab_joueur[gagnant].pseudo);
+        			etat = false;
+        
+      			}
+      			i = i + 1;
+      			if(i >= p->nb_joueurs){
+        			i = 0;
+      			}
+    		}
+     	}
+      	free(p->tab_joueur);
+     	free(p);
+}
 
 void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
 {
     switch(jeu){
         case 3:
-        //lancer_partieBelote(nb_joueur, tab_joueur);
+        //lancer_partieBelote_UI(nb_joueur, tab_joueur);
         break;
 
         case 1:
-        //lancer_partieUno(nb_joueur, tab_joueur);
+        //lancer_partieUno_UI(nb_joueur, tab_joueur);
         break;
 
         case 6:
-        //lancer_partieSkyjo(nb_joueur, tab_joueur);
+        //lancer_partieSkyjo_UI(nb_joueur, tab_joueur);
         break;
 
         case 2:
-       // lancer_partieBataile(nb_joueur, tab_joueur);
+       // lancer_partieBataile_UI(nb_joueur, tab_joueur);
         break;
 
         case 5:
-       // lancer_partieTarot(nb_joueur, tab_joueur);
+       // lancer_partieTarot_UI(nb_joueur, tab_joueur);
         break;
 
         case 7:
-      //  lancer_partieJeu421(nb_joueur, tab_joueur);
+      //  lancer_partieJeu421_UI(nb_joueur, tab_joueur);
         break;
 
         case 4:
@@ -200,7 +288,7 @@ int main(void){
 
     printf("%d",n);
 
-    T_joueur *tab = init_pseudo_joueur_UI(n);
+    T_joueur *tab = init_pseudo_joueur_UI(nb_joueurs);
 
     lancer_partie_UI(n,nb_joueurs,tab);
 
