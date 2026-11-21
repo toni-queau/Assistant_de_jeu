@@ -287,6 +287,51 @@ void lancer_tarot_UI(int nb_joueur,T_joueur *tab)
      	free(p);
 }
 
+void lancer_uno_UI(int nb_joueur,T_joueur *tab)
+{
+    T_partie *p = init_partieUno(nb_joueur,tab);
+    bool etat = true;
+    int choix;
+    int i = 0;
+    while(etat)
+    {
+    printf("score");
+    for(int j = 0; j < p ->nb_joueurs;j++ )
+    {
+        printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
+    }
+    printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
+    choix = readInt(1,3);
+    if (choix == 1)
+    {
+      printf("faite un choix entre 0 et 1236");
+      int score = readInt(0,1236);
+      if(point_valideUno(score))
+      {
+      ajout_pointUno(&p ->tab_joueur[i],score);
+      }
+      
+
+      if(a_gagnerUno(&p ->tab_joueur[i]))
+      {
+        printf("le joueur %s a gagne !\n",p->tab_joueur[i].pseudo);
+        etat = false;
+        
+      }
+      i = i + 1;
+      if(i >= p->nb_joueurs)
+      {
+        i = 0;
+      }
+      
+    }
+}
+      free(p->tab_joueur);
+     free(p);
+
+}
+
+
 void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
 {
     switch(jeu){
