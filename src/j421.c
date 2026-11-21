@@ -3,9 +3,6 @@
 #include "../include/jeux.h"
 
 
-#define J421_SCORE_DEPART 0
-#define J421_SCORE_WIN 0
-#define J421_NB_JOUEURS_MIN 2
 
 T_partie *init_partieJ421(int nb_joueurs,T_joueur *tab_joueur)
 {
@@ -13,7 +10,7 @@ T_partie *init_partieJ421(int nb_joueurs,T_joueur *tab_joueur)
     T_partie *partie = malloc(sizeof(T_partie));
 
    partie -> jeu = JEU421;
-   partie -> score_win = J421_SCORE_WIN;
+   partie -> score_win = 0;
    partie->tab_joueur = malloc(nb_joueurs * sizeof(T_joueur));
 
   
@@ -23,7 +20,7 @@ T_partie *init_partieJ421(int nb_joueurs,T_joueur *tab_joueur)
    for(int i = 0;  i < nb_joueurs; i++)
    {
     partie ->tab_joueur[i] = tab_joueur[i];
-    partie->tab_joueur[i].score = J421_SCORE_DEPART;
+    partie->tab_joueur[i].score = 0;
    }
    
    return partie;
@@ -32,7 +29,7 @@ T_partie *init_partieJ421(int nb_joueurs,T_joueur *tab_joueur)
 bool point_valideJ421(int point)
 {
     
-    if (point < 0)
+    if (point < -10 || point > 10)
     {
         return false;
     }
