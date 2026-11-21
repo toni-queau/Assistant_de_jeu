@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include "../include/jeux.h"
+#include "../include/bataille.h"
 T_partie *init_partieBataille (int nb_joueurs,T_joueur *tab_joueur)
 {
    T_partie *partie = malloc(sizeof(T_partie));
@@ -28,9 +29,17 @@ T_partie *init_partieBataille (int nb_joueurs,T_joueur *tab_joueur)
 
 void ajout_pointBataille(T_joueur *joueur, int nbpoint)
 {
-  joueur ->score += nbpoint;
-  
+  if (joueur->score + nbpoint >= 0)
+    {
+        joueur->score += nbpoint;
+    }
+    else
+    {
+        joueur->score = 0; 
+    }
 }
+  
+
 
 bool point_valideBataille(int point)
 {
