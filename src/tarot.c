@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include "../include/jeux.h"
+#include "../include/tarot.h"
 
 T_partie *init_partieTarot(int nb_joueurs,T_joueur *tab_joueur,int choix_point)
 {
@@ -16,7 +17,7 @@ T_partie *init_partieTarot(int nb_joueurs,T_joueur *tab_joueur,int choix_point)
    {
     
     partie ->tab_joueur[i] = tab_joueur[i];
-    partie ->tab_joueur[i].score = 360;
+    partie ->tab_joueur[i].score = 0;
         
    }
    return partie;
@@ -32,10 +33,10 @@ void ajout_pointTarot(T_joueur *joueur, int nbpoint)
   
 }
 
-bool point_valideTarot(int point)
+bool point_valideTarot(int point, int nb_joueurs)
 {
     
-    if (point != 0)
+    if (point >= -980 * (nb_joueurs-1) && point <= 980 * (nb_joueurs-1))
     {
         return true;
     }
@@ -45,23 +46,14 @@ bool point_valideTarot(int point)
     }
 }
 
-bool a_gagnerTarot(T_joueur *joueur,T_partie *partie)
+
+int gagnant_tarot(T_partie *partie)
 {
-if (joueur ->score == partie ->score_win )
-{
-    return true;
-}
-else
-{
-    return false;
-}
+	for (int i = 0; i < partie->nb_joueurs;  i ++){
+		if (partie->tab_joueur[i].score >= partie->score_win){
+			return i;
+		}
+	}
+	return -1;
 }
 
-/*
-int main(int argc, char const *argv[])
-{
-
-    return 0;
-}
-
-*/

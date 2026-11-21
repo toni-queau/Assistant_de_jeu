@@ -58,22 +58,50 @@ bool a_gagnerUno(T_joueur *joueur)
 }
 
 
-/*
-int main(void) {
 
-    T_joueur j1, j2;
-    strcpy(j2.pseudo,"toni");
-    strcpy(j1.pseudo,"tristan");
 
-    T_joueur tab[2];
+void lancer_flechettes_UI(int nb_joueur,T_joueur *tab)
+{
+    T_partie *p = init_partieFlechettes(nb_joueur,tab);
+    bool etat = true;
+    int choix;
+    int i = 0;
+    while(etat)
+    {
+    printf("score");
+    for(int j = 0; j < p ->nb_joueurs;j++ )
+    {
+        printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
+    }
+    printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
+    choix = readInt(1,3);
+    if (choix == 1)
+    {
+      printf("faite un choix entre 0 et 60");
+      int score = readInt(0,60);
+      if(point_valideFlechettes(score))
+      {
+      ajout_pointFlechettes(&p ->tab_joueur[i],score);
+      }
+      
 
-    tab[0] = j1;
-    tab[1] = j2;
-    init_partieUno(2,tab);
-
-    printf("%s\n",tab[0].pseudo);
-    printf("%s\n",tab[1].pseudo);
-    return 0;
+      if(a_gagnerFlechettes(&p ->tab_joueur[i]))
+      {
+        printf("le joueur %s a gagne !\n",p->tab_joueur[i].pseudo);
+        etat = false;
+        
+      }
+      i = i + 1;
+      if(i >= p->nb_joueurs)
+      {
+        i = 0;
+      }
+      
+    }
 }
+      free(p->tab_joueur);
+     free(p);
 
-*/
+
+    
+}

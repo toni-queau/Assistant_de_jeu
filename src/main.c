@@ -225,7 +225,53 @@ void lancer_skyjo_UI(int nb_joueur,T_joueur *tab)
       				ajout_pointSkyjo(&p ->tab_joueur[i],score);
       			}
       
-			int gagnant = partie_finie_skyjo(p);
+			int gagnant = gagnant_skyjo(p);
+      			if(gagnant != -1){
+      				printf("le joueur %s a gagnée !\n",p->tab_joueur[gagnant].pseudo);
+        			etat = false;
+        
+      			}
+      			i = i + 1;
+      			if(i >= p->nb_joueurs){
+        			i = 0;
+      			}
+    		}
+     	}
+      	free(p->tab_joueur);
+     	free(p);
+}
+
+void lancer_tarot_UI(int nb_joueur,T_joueur *tab)
+{
+	int score_win;
+	printf("Choisissez votre score maximum: \n1) 500 \n2) 1000\n");
+	int ret= readInt(1,2);
+	if (ret == 1){
+		score_win = 500;
+	}else{
+		score_win = 1000;
+	}
+    	T_partie *p = init_partieTarot(nb_joueur, tab, score_win);
+    	bool etat = true;
+    	int choix;
+    	int i = 0;
+	while(etat){
+    
+    		printf("score");
+    		for(int j = 0; j < p->nb_joueurs ;j++ ){
+    			printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
+    		}
+    		printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
+    		choix = readInt(1,3);
+    		if (choix == 1){
+    			int max = 980 * (p->nb_joueurs -1);
+      			printf("faite un choix entre %d et %d",-max,max);
+      			int score = readInt(-max,max);
+      			if(point_valideTarot(score, p->nb_joueurs)){
+      				ajout_pointTarot(&p ->tab_joueur[i],score);
+      			}
+      
+			int gagnant = gagnant_tarot(p);
       			if(gagnant != -1){
       				printf("le joueur %s a gagnée !\n",p->tab_joueur[gagnant].pseudo);
         			etat = false;
