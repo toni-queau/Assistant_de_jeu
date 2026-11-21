@@ -14,13 +14,10 @@ int readInt(int min, int max)
 
     while(goodKey == false)
     {
-        
-
         int c;
+	int n = scanf("%d",&key);
         while ((c = getchar()) != '\n' && c != EOF);
-        //une fonction sxcanf verif 
-        int n = scanf("%d",&key);
-
+        
         if(n != 1 || key < min || key > max )
         {
             printf("mauvaise saisie, recommencez\n");
