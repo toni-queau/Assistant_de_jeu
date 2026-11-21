@@ -2,6 +2,10 @@
 #include <string.h>
 #include "../include/jeux.h"
 #include "../include/flechettes.h"
+#include "../include/belote.h"
+#include "../include/tarot.h"
+#include "../include/uno.h"
+#include "../include/skyjo.h"
 #include <stdlib.h>
 #include <stdbool.h>
 
