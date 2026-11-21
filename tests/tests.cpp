@@ -4,7 +4,6 @@
 #include <cstdlib>
 #include <jeux.h>
 #include <j421.h>
-#include <jeux.h>
 #include <bataille.h>
 #include <uno.h>
 #include <tarot.h>
@@ -61,6 +60,15 @@ TEST (J421Test, RevenirAZeroFaitGagner) {
 	liberer_partie(p);
 }
 
+TEST (J421Test , RetirerPlusQueSonScore) {
+	T_partie *p = nouvelle_partie_421(2);
+	ASSERT_NE(p,nullptr);
+
+	ajout_pointJ421(&p->tab_joueur[0],3);
+	ASSERT_FALSE(point_valideJ421(&p->tab_joueur[0], -4));
+
+	liberer_partie(p);
+}
 
 TEST(J421Test, MoinsDeDeuxJoueursRefuse) {
 	ASSERT_EQ(nouvelle_partie_421(1), nullptr);
