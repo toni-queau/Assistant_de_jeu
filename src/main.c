@@ -11,6 +11,7 @@
 
 #include "../include/tarot.h"
 #include "../include/uno.h"
+#include "../include/j421.h"
 
 
 #include <stdlib.h>
@@ -117,13 +118,82 @@ T_joueur *init_pseudo_joueur_UI(int nb_joueurs)
     return tab_pseudo;
 }
 
-void annuler_coup(T_partie *partie,int *i, int index_joueur_modif , int ancien_score)
+void annuler_coup(T_partie *partie, int *i, int index_joueur_modif, int ancien_score)
 {
     partie->tab_joueur[index_joueur_modif].score = ancien_score;
     *i = index_joueur_modif;
 }
 
 
+
+void lancer_421_UI(int nb_joueur,T_joueur *tab,bool charger)
+{
+    T_partie *p;
+    bool etat = true;
+    int choix;
+    if (charger) {
+        p = charger_partie("sauvegarde.bin");
+    }
+    else 
+    {
+        p = init_partieJ421(nb_joueur,tab);
+    }
+
+    if (p == NULL)
+    {
+        return;
+    }
+
+    while(etat)
+    {
+    printf("score :\n");
+    for(int j = 0; j < p ->nb_joueurs;j++ )
+    {
+        printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
+    }
+    printf("choix 1 -> prendre ou rednre des points\n choix 2 -> sauvegarder \n choix 3 -> quitter\n");
+    choix = readInt(1,3);
+    if (choix == 1)
+    {
+      printf("Quel joueur (1 a %d) ? \n", p->nb_joueurs);
+      int i= readInt(1, p->nb_joueurs) -1;
+
+      printf ("points pris ou rendus entre -21 et 21 \n");
+
+      int score = readInt(-21,21);
+      if(point_valideJ421(&p->tab_joueur[i], score))
+      {
+        ajout_pointJ421(&p ->tab_joueur[i],score);
+        if (a_gagnerJ421(&p->tab_joueur[i], score)) 
+        {
+            printf("le jours %s a gagne \n", p->tab_joueur[i].pseudo);
+            etat = false;
+        }
+      }
+      else 
+      {
+        printf("points non valide le 0 est interdit et on ne peut pas rendre plus que son score\n");
+      }
+    }
+    else if (choix == 2) 
+    {
+        sauvegarder_partie(p,"sauvegarde.bin");
+        printf("partie sauvegardee\n");
+    }
+    else
+    {
+        printf ("Sauvegarder avant de quitter ? 1 oui et 2 non\n");
+        if (readInt(1,2) == 1) 
+        {
+            sauvegarder_partie(p,"sauvegarde.bin");
+            printf("partie sauvegardee\n");
+        }
+        etat = false;
+    }
+}
+    free(p->tab_joueur);
+    free(p);
+}
 
 void lancer_flechettes_UI(int nb_joueur,T_joueur *tab,bool charger)
 {
@@ -396,7 +466,7 @@ void lancer_partie_charger_UI(int jeu)
         break;
 
         case JEU421:
-      //  lancer_partieJeu421(p);
+        lancer_421_UI(0,NULL,true);
         break;
 
         case FLECHETTES:
@@ -530,7 +600,7 @@ void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
         break;
 
         case 7:
-      //  lancer_partieJeu421_UI(nb_joueur, tab_joueur);
+        lancer_421_UI(nb_joueur, tab_joueur ,false);
         break;
 
         case 4:
