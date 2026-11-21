@@ -30,26 +30,36 @@ void ajout_pointSkyjo(T_joueur *joueur, int nbpoint)
   
 }
 
-bool points_valideSkyjo(int nbPoints)
+bool point_valideSkyjo(int nbPoints)
 {
-	if (nbPoints < -24 && nbPoints > 144){
+	if (nbPoints < -24 || nbPoints > 144){
 		return false;
 	}else{
 		return true;
 	}
 }
 
-bool a_gagnerSkyjo(T_joueur *joueur)
+int gagnant_skyjo(T_partie *partie)
 {
-	if (joueur->score >= 100) {
-		return true;
-	}else{
-		return false;
+	bool fin =false;
+	for (int i = 0; i < partie->nb_joueurs;  i ++){
+		if (partie->tab_joueur[i].score >= 100){
+			fin = true;
+		}
 	}
+	
+	if (!fin){
+		return -1;
+	}
+	
+	int i_gagnant = 0;
+	for(int i = 1; i < partie->nb_joueurs; i++){
+		if ( partie->tab_joueur[i].score < partie->tab_joueur[i_gagnant].score ){
+			i_gagnant = i;
+		}
+	}
+	return i_gagnant;
 }
-
-
-////////// Fonction Interface Utilisateur /////////////
 
 
 

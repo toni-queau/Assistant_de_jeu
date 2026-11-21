@@ -1,6 +1,6 @@
 #ifndef JEUX_H
 #define JEUX_H
-#define MAX_CHAR 10
+#define MAX_CHAR 50
 typedef enum { 
     BATAILLE,
     SKYJO,

@@ -1,5 +1,6 @@
 #ifndef J421_H
 #define J421_H
+#include <stdbool.h>
 #include "jeux.h"
 
 #ifdef __cplusplus

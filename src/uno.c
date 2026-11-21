@@ -4,6 +4,7 @@
 #include <stdlib.h>
 
 #include "../include/jeux.h"
+#include "../include/uno.h"
 
 T_partie * init_partieUno(int nb_joueurs, T_joueur *tab_joueur)
 {
@@ -22,15 +23,14 @@ T_partie * init_partieUno(int nb_joueurs, T_joueur *tab_joueur)
     {
         partie->tab_joueur[i] = tab_joueur[i];
         partie->tab_joueur[i].score = 0;
-        printf("initilisationreussie du pseudo\n");
     }
 
     return partie;
 }
 
-bool verifier_pointUno(int points)
+bool point_valideUno(int points)
 {
-    if(points > 0)
+    if(points > 0 && points < 1237)
     {
         return true;
     }
@@ -40,11 +40,7 @@ bool verifier_pointUno(int points)
 
 void ajout_pointUno(T_joueur *joueur,int points)
 {
-    if(verifier_pointUno(points))
-    {
-        joueur->score += points;
-    }
-   // else //affiche_erreur_saisie_point_UI();
+    joueur->score += points;
 }
 
 bool a_gagnerUno(T_joueur *joueur)
@@ -57,23 +53,3 @@ bool a_gagnerUno(T_joueur *joueur)
     return false;
 }
 
-
-/*
-int main(void) {
-
-    T_joueur j1, j2;
-    strcpy(j2.pseudo,"toni");
-    strcpy(j1.pseudo,"tristan");
-
-    T_joueur tab[2];
-
-    tab[0] = j1;
-    tab[1] = j2;
-    init_partieUno(2,tab);
-
-    printf("%s\n",tab[0].pseudo);
-    printf("%s\n",tab[1].pseudo);
-    return 0;
-}
-
-*/

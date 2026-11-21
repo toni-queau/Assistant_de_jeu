@@ -27,7 +27,7 @@ void ajout_pointBelote(T_joueur *equipe, int nbPoints){
 }
 
 bool point_valideBelote(int points){
-	if (points < 0 && points > 272){
+	if (points < 0 || points > 272){
 		return false;
 	}else{
 		return true;
@@ -41,7 +41,4 @@ bool a_gagnerBelote(T_joueur *equipe){
 		return false;
 	}
 }
-
-////////////////// FONCTION INTERFACE UTILISATEUR ///////////////////
-
 
