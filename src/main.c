@@ -117,6 +117,13 @@ T_joueur *init_pseudo_joueur_UI(int nb_joueurs)
     return tab_pseudo;
 }
 
+void annuler_coup(T_partie *partie,int *i, int index_joueur_modif , int ancien_score)
+{
+    partie->tab_joueur[index_joueur_modif].score = ancien_score;
+    *i = index_joueur_modif;
+}
+
+
 
 void lancer_flechettes_UI(int nb_joueur,T_joueur *tab,bool charger)
 {
@@ -124,6 +131,10 @@ void lancer_flechettes_UI(int nb_joueur,T_joueur *tab,bool charger)
     bool etat = true;
     int choix;
     int i = 0;
+    int index_joueur_modif;//a mettre partout
+    int ancien_score = 0;//a mettre partout
+    bool peut_annuler = false;//a mettre partout
+
     if (charger)
     {
     p = charger_partie("sauvegarde.bin");
@@ -148,6 +159,9 @@ else
       int score = readInt(0,60);
       if(point_valideFlechettes(score))
       {
+        index_joueur_modif = i;//a mettre partout
+        ancien_score = p->tab_joueur[i].score; //a mettre partout
+        peut_annuler = true; //a mettre partout
       ajout_pointFlechettes(&p ->tab_joueur[i],score);
       }
       
@@ -170,9 +184,22 @@ else
         sauvegarder_partie(p,"sauvegarde.bin");
         printf("partie sauvegarder");
       }
+      if(choix == 3) //a mettre partout
+      {
+        if(peut_annuler)
+        {
+            annuler_coup(p, &i, index_joueur_modif, ancien_score);
+            peut_annuler = false;
+            printf("dernier coup annuler");
+        }
+        else{
+            printf("impossible d'annuler"); //a mettre partout
+        }
+      }
 }
       free(p->tab_joueur);
      free(p);
+
 
 
     
