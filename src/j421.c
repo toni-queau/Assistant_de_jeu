@@ -8,12 +8,6 @@
 T_partie *init_partieJ421(int nb_joueurs,T_joueur *tab_joueur)
 {
     
-
-    T_partie *partie = malloc(sizeof(T_partie));
-
-   partie -> jeu = JEU421;
-   partie -> score_win = 0;
-   partie->tab_joueur = malloc(nb_joueurs * sizeof(T_joueur));
     T_partie *partie =  NULL;
     if( nb_joueurs < 2 || tab_joueur == NULL) {
         return NULL;
@@ -39,9 +33,8 @@ bool point_valideJ421(T_joueur *joueur, int point)
     if (point == 0) {
         return false ;
     }
-
-
-    if (point < -10 || point > 10 && joueur->score + point < 0)
+    
+    if (point < 0 && joueur->score + point < 0 )
     {
         return false;
     }
