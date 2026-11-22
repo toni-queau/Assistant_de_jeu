@@ -41,31 +41,6 @@ add_executable(up::assistant_jeu ALIAS assistant_jeu)
 
 target_include_directories(assistant_jeu PRIVATE include)
 
-## SQLITE ##
-find_package(SQLite3 QUIET)
-if (NOT SQLite3_FOUND)
-	message(STATUS "SQLite3 not found, downloading...")
-	FetchContent_Declare(
-		sqlite3
-		URL https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip
-		DOWNLOAD_EXTRACT_TIMESTAMP TRUE
-	)
-	FetchContent_MakeAvailable(sqlite3)
-	
-	add_library(sqlite3 STATIC "${sqlite3_SOURCE_DIR}/sqlite3.c")
-	target_include_directories(sqlite3 PUBLIC "${sqlite3_SOURCE_DIR}")
-	
-	find_package(Threads REQUIRED)
-	target_link_libraries(sqlite3 PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
-	
-	add_library(SQLite::SQLite3 ALIAS sqlite3)
-	message(STATUS "SQLite3 fetched with success.")
-else()
-	message(STATUS "SQLite3 found")
-endif()
-target_link_libraries(assistant_jeu PRIVATE SQLite::SQLite3)
-
-
 
 ## ACTIVATION DES TESTS ##
 
