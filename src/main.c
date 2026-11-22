@@ -7,8 +7,7 @@
 #include "../include/belote.h"
 #include "../include/skyjo.h"
 #include "../include/sauvegarde.h"
-
-
+#include "../include/historique.h"
 #include "../include/tarot.h"
 #include "../include/uno.h"
 #include "../include/j421.h"
@@ -67,17 +66,18 @@ char *readString()
     return nom;
 }
 
+
 int choix_jeux_UI()
 {
     int key;
 
     printf("A quelle jeu jouez-vous ?\n\n");
 
-    printf("1.Uno   2.Bataille  3.Belote\n\n4.Flechette   5.Tarot   6.Skyjo\n\n7.421 8.charger 9.quitter\n\n");
+    printf("1.Uno   2.Bataille  3.Belote\n\n4.Flechette   5.Tarot   6.Skyjo\n\n7.421 8.Charger 9.Afficher l'historique  10.quitter\n\n");
 
     printf("Appuyer sur la tocuhe correspondate\n");
 
-    key = readInt(1,9);
+    key = readInt(1,10);
 
     return key;
 }
@@ -122,6 +122,32 @@ void annuler_coup(T_partie *partie, int *i, int index_joueur_modif, int ancien_s
 {
     partie->tab_joueur[index_joueur_modif].score = ancien_score;
     *i = index_joueur_modif;
+}
+
+void afficher_historique(const char *nomfichier){
+	T_historique *h = charger_historique(nomfichier);
+	
+	if (h == NULL || h->nb_parties == 0) {
+		printf("Aucune partie terminée ...\n");
+		free_historique(h);
+		return;
+	}
+	
+	
+	printf("\n --------HISTORIQUE--------\n");
+	printf("Vous avez terminée %d parties.\n",h->nb_parties);
+	for (int i = h->nb_parties -1; i >= 0; i--) {
+		printf("__________________________________\n");
+		printf("Partie %d / (%s)\n",i+1,nom_jeu(h->parties[i].jeu))	;
+		printf("Nombre de joueurs : %d .\n",h->parties[i].nb_joueurs);
+		
+		for (int j = 0; j < h->parties[i].nb_joueurs; j++){
+			printf(" -%s : %d points. \n",h->parties[i].tab_joueur[j].pseudo, 
+			h->parties[i].tab_joueur[j].score);
+			
+		}
+	}
+	free_historique(h);	
 }
 
 
@@ -174,6 +200,7 @@ void lancer_421_UI(int nb_joueur,T_joueur *tab,bool charger)
         if (a_gagnerJ421(&p->tab_joueur[i], score)) 
         {
             printf("le jours %s a gagne \n", p->tab_joueur[i].pseudo);
+            sauvegarde_historique(p, FICHIER_HISTORIQUE);
             etat = false;
         }
       }
@@ -252,6 +279,7 @@ else
       if(a_gagnerFlechettes(&p ->tab_joueur[i]))
       {
         printf("le joueur %s a gagne !\n",p->tab_joueur[i].pseudo);
+        sauvegarde_historique(p, FICHIER_HISTORIQUE);
         etat = false;
         
       }
@@ -334,6 +362,7 @@ else
       if(a_gagnerBataille(&p ->tab_joueur[i]))
       {
         printf("le joueur %s a gagne !\n",p->tab_joueur[i].pseudo);
+        sauvegarde_historique(p, FICHIER_HISTORIQUE);
         etat = false;
         
       }
@@ -435,6 +464,7 @@ void lancer_belote_UI(int nb_joueurs,T_joueur *tab,bool charger)
 
       			if(a_gagnerBelote(&p ->tab_joueur[i])){
       				printf("l'equipe %s a gagnée !\n",p->tab_joueur[i].pseudo);
+      				sauvegarde_historique(p, FICHIER_HISTORIQUE);
         			etat = false;
         
       			}
@@ -512,7 +542,7 @@ void lancer_skyjo_UI(int nb_joueur,T_joueur *tab,bool charger)
 			int gagnant = gagnant_skyjo(p);
       			if(gagnant != -1){
       				printf("le joueur %s a gagnée !\n",p->tab_joueur[gagnant].pseudo);
-
+				sauvegarde_historique(p, FICHIER_HISTORIQUE);
         			etat = false;
         
       			}
@@ -600,6 +630,7 @@ void lancer_tarot_UI(int nb_joueur,T_joueur *tab,bool charger)
 			int gagnant = gagnant_tarot(p);
       			if(gagnant != -1){
       				printf("le joueur %s a gagnée !\n",p->tab_joueur[gagnant].pseudo);
+      				sauvegarde_historique(p, FICHIER_HISTORIQUE);
         			etat = false;
         
       			}
@@ -677,6 +708,7 @@ void lancer_uno_UI(int nb_joueur,T_joueur *tab,bool charger)
       if(a_gagnerUno(&p ->tab_joueur[i]))
       {
         printf("le joueur %s a gagne !\n",p->tab_joueur[i].pseudo);
+        sauvegarde_historique(p, FICHIER_HISTORIQUE);
         etat = false;
         
       }
@@ -798,9 +830,9 @@ void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
 
 
 
-int main(void){
+int main(void){  
     int n = choix_jeux_UI();
-    while (n != 9)
+    while (n != 10)
     {
     if (n == 8)
     {
@@ -816,22 +848,24 @@ int main(void){
         lancer_partie_charger_UI(jeu); 
         }
     }
-    else
-    {
+    else if (n == 9){
+    	afficher_historique(FICHIER_HISTORIQUE);
+    }else{
 
-    int nb_joueurs = init_nombre_joueur_UI();
+    	int nb_joueurs = init_nombre_joueur_UI();
 
-    T_joueur *tab = init_pseudo_joueur_UI(nb_joueurs);
+    	T_joueur *tab = init_pseudo_joueur_UI(nb_joueurs);
 
-    lancer_partie_UI(n,nb_joueurs,tab);
+    	lancer_partie_UI(n,nb_joueurs,tab);
 
-    free(tab);
+    	free(tab);
     }
     
     n = choix_jeux_UI();
     }
 
     return 0;
-   
+    
+ 
 }
 
