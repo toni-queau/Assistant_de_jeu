@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "../include/historique.h"
-#include "../include/jeu.h"
+#include "../include/jeux.h"
 
 
 void sauvegarde_historique(T_partie *p, const char *nomfichier)

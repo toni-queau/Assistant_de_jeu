@@ -6,7 +6,7 @@
 typedef struct{
 	T_partie *parties;
 	int nb_parties;
-}T_historique
+}T_historique;
 
 
 #ifdef __cplusplus
