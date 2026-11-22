@@ -5,8 +5,8 @@
 #include "../include/jeux.h"
 #include "../include/belote.h"
 
-T_partie *init_partieBelote(int nb_joueurs, T_joueur *tab_equipes){ // 1 joueur = 1 equipe
-
+T_partie *init_partieBelote(int nb_joueurs, T_joueur *tab_equipes)// 1 joueur = 1 equipe
+{ 
 	T_partie *partie = malloc(sizeof(T_partie));
 	partie->jeu = BELOTE;
 	partie->score_win = 501;
@@ -20,22 +20,25 @@ T_partie *init_partieBelote(int nb_joueurs, T_joueur *tab_equipes){ // 1 joueur 
 	return partie;
 }
 
-void ajout_pointBelote(T_joueur *equipe, int nbPoints){
-
+void ajout_pointBelote(T_joueur *equipe, int nbPoints)
+{
 	equipe->score += nbPoints;
-	
 }
 
-bool point_valideBelote(int points){
-	if (points < 0 || points > 272){
+bool point_valideBelote(int points)
+{
+	if (points < 0 || points > 272)
+	{
 		return false;
 	}else{
 		return true;
 	}
 }
 
-bool a_gagnerBelote(T_joueur *equipe){
-	if (equipe->score >= 501){
+bool a_gagnerBelote(T_joueur *equipe)
+{
+	if (equipe->score >= 501)
+	{
 		return true;
 	}else{
 		return false;

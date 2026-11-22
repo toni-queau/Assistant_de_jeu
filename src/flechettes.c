@@ -6,24 +6,20 @@
 
 T_partie *init_partieFlechettes(int nb_joueurs,T_joueur *tab_joueur)
 {
-   T_partie *partie = malloc(sizeof(T_partie));
-   partie -> jeu = FLECHETTES;
-   partie -> score_win = 0;
-   partie -> nb_joueurs = nb_joueurs;
+    T_partie *partie = malloc(sizeof(T_partie));
+    partie -> jeu = FLECHETTES;
+    partie -> score_win = 0;
+    partie -> nb_joueurs = nb_joueurs;
 
 
-   partie ->tab_joueur = malloc(partie ->nb_joueurs * sizeof(T_joueur));
-   for(int i = 0; i < partie ->nb_joueurs;i++)
-   {
+    partie ->tab_joueur = malloc(partie ->nb_joueurs * sizeof(T_joueur));
+    for(int i = 0; i < partie ->nb_joueurs;i++)
+    {
     
-    partie ->tab_joueur[i] = tab_joueur[i];
-    partie ->tab_joueur[i].score = 501;
-        
-   }
-   return partie;
-  
-  
-
+        partie ->tab_joueur[i] = tab_joueur[i];
+        partie ->tab_joueur[i].score = 501;
+    }
+    return partie;
 }
 
 
@@ -32,7 +28,8 @@ T_partie *init_partieFlechettes(int nb_joueurs,T_joueur *tab_joueur)
 
 void ajout_pointFlechettes(T_joueur *joueur, int nbpoint)
 {
-  if (joueur->score - nbpoint >= 0) {
+    if (joueur->score - nbpoint >= 0)
+    {
         joueur->score -= nbpoint;
     }
 }
@@ -52,22 +49,14 @@ bool point_valideFlechettes(int point)
 
 bool a_gagnerFlechettes(T_joueur *joueur)
 {
-if (joueur ->score == 0)
-{
-    return true;
-}
-else
-{
-    return false;
-}
-}
-
-/*
-int main(int argc, char const *argv[])
-{
-
-    return 0;
+    if (joueur ->score == 0)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
-*/
 

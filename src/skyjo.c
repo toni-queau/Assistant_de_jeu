@@ -42,19 +42,24 @@ bool point_valideSkyjo(int nbPoints)
 int gagnant_skyjo(T_partie *partie)
 {
 	bool fin =false;
-	for (int i = 0; i < partie->nb_joueurs;  i ++){
-		if (partie->tab_joueur[i].score > 100){
+	for (int i = 0; i < partie->nb_joueurs;  i ++)
+	{
+		if (partie->tab_joueur[i].score > 100)
+		{
 			fin = true;
 		}
 	}
 	
-	if (!fin){
+	if (!fin)
+	{
 		return -1;
 	}
 	
 	int i_gagnant = 0;
-	for(int i = 1; i < partie->nb_joueurs; i++){
-		if ( partie->tab_joueur[i].score < partie->tab_joueur[i_gagnant].score ){
+	for(int i = 1; i < partie->nb_joueurs; i++)
+	{
+		if ( partie->tab_joueur[i].score < partie->tab_joueur[i_gagnant].score )
+		{
 			i_gagnant = i;
 		}
 	}

@@ -9,7 +9,8 @@ T_partie *init_partieJ421(int nb_joueurs,T_joueur *tab_joueur)
 {
     
     T_partie *partie =  NULL;
-    if( nb_joueurs < 2 || tab_joueur == NULL) {
+    if( nb_joueurs < 2 || tab_joueur == NULL)
+    {
         return NULL;
     }
 
@@ -30,7 +31,8 @@ T_partie *init_partieJ421(int nb_joueurs,T_joueur *tab_joueur)
 
 bool point_valideJ421(T_joueur *joueur, int point)
 {
-    if (point == 0) {
+    if (point == 0) 
+    {
         return false ;
     }
     
@@ -49,20 +51,13 @@ bool ajout_pointJ421(T_joueur *joueur, int nbpoint)
 
 bool a_gagnerJ421(T_joueur *joueur , int points)
 {
- if( points < 0 && joueur->score == 0) 
- {
-    return true;
- }
- return false;
+    if( points < 0 && joueur->score == 0) 
+    {
+        return true;
+    }
+    return false;
 }
 
-/*
 
-int main(int argc, char const *argv[])
-{
-    return 0;
-}
-
-*/
 
 
