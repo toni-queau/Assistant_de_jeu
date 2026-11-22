@@ -283,12 +283,12 @@ TEST(SkyjoTest, QuatreVingtDixNeufPointsNeTerminentPas) {
 
 
 
-TEST(FlechettesTest, ScoreDeDepartEst360) {
+TEST(FlechettesTest, ScoreDeDepartEst501) {
 	T_partie *p = nouvelle_partie_flechettes (2);
 	ASSERT_NE(p, nullptr);
 
-	ASSERT_EQ(p->tab_joueur[0].score, 360);
-	ASSERT_EQ(p->tab_joueur[1].score, 360);
+	ASSERT_EQ(p->tab_joueur[0].score, 501);
+	ASSERT_EQ(p->tab_joueur[1].score, 501);
 	
 	liberer_partie(p);
 }

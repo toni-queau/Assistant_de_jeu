@@ -49,7 +49,7 @@ void ajout_pointBataille(T_joueur *joueur, int nbpoint)
 bool point_valideBataille(int point)
 {
     
-    if (point != 0)
+    if (point == -3 || point == -1 || point == 1 || point == 3)
     {
         return true;
     }

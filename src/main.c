@@ -50,7 +50,7 @@ char *readString()
     while(!goodString)
     {
         int c;
-        int n = scanf("%s",nom);
+        int n = scanf("%49s",nom);
 
         while ((c = getchar()) != '\n' && c != EOF);
         
@@ -73,11 +73,11 @@ int choix_jeux_UI()
 
     printf("A quelle jeu jouez-vous ?\n\n");
 
-    printf("1.Uno   2.Bataille  3.Belote\n\n4.Flechette   5.Tarot   6.Skyjo\n\n7.421 8.charger\n\n");
+    printf("1.Uno   2.Bataille  3.Belote\n\n4.Flechette   5.Tarot   6.Skyjo\n\n7.421 8.charger 9.quitter\n\n");
 
     printf("Appuyer sur la tocuhe correspondate\n");
 
-    key = readInt(1,8);
+    key = readInt(1,9);
 
     return key;
 }
@@ -131,6 +131,10 @@ void lancer_421_UI(int nb_joueur,T_joueur *tab,bool charger)
     T_partie *p;
     bool etat = true;
     int choix;
+    int i = 0;
+    int index_joueur_modif;
+    int ancien_score = 0;
+    bool peut_annuler = false;
     if (charger) {
         p = charger_partie("sauvegarde.bin");
     }
@@ -151,18 +155,21 @@ void lancer_421_UI(int nb_joueur,T_joueur *tab,bool charger)
     {
         printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     }
-    printf("choix 1 -> prendre ou rednre des points\n choix 2 -> sauvegarder \n choix 3 -> quitter\n");
-    choix = readInt(1,3);
+    printf("choix 1 -> prendre ou rednre des points\n choix 2 -> sauvegarder \n choix 3 -> annuler dernier coup\n choix 4 -> retour au menu principal\n");
+    choix = readInt(1,4);
     if (choix == 1)
     {
       printf("Quel joueur (1 a %d) ? \n", p->nb_joueurs);
-      int i= readInt(1, p->nb_joueurs) -1;
+      i= readInt(1, p->nb_joueurs) -1;
 
       printf ("points pris ou rendus entre -21 et 21 \n");
 
       int score = readInt(-21,21);
       if(point_valideJ421(&p->tab_joueur[i], score))
       {
+        index_joueur_modif = i;
+        ancien_score = p->tab_joueur[i].score;
+        peut_annuler = true;
         ajout_pointJ421(&p ->tab_joueur[i],score);
         if (a_gagnerJ421(&p->tab_joueur[i], score)) 
         {
@@ -180,14 +187,20 @@ void lancer_421_UI(int nb_joueur,T_joueur *tab,bool charger)
         sauvegarder_partie(p,"sauvegarde.bin");
         printf("partie sauvegardee\n");
     }
+    else if (choix == 3)
+    {
+        if(peut_annuler)
+        {
+            annuler_coup(p, &i, index_joueur_modif, ancien_score);
+            peut_annuler = false;
+            printf("dernier coup annuler");
+        }
+        else{
+            printf("impossible d'annuler");
+        }
+    }
     else
     {
-        printf ("Sauvegarder avant de quitter ? 1 oui et 2 non\n");
-        if (readInt(1,2) == 1) 
-        {
-            sauvegarder_partie(p,"sauvegarde.bin");
-            printf("partie sauvegardee\n");
-        }
         etat = false;
     }
 }
@@ -221,8 +234,8 @@ else
     {
         printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     }
-    printf("joueur %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder)\n",p->tab_joueur[i].pseudo);
-    choix = readInt(1,3);
+    printf("joueur %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder\n choix 3 ->annuler dernier coup\n choix 4 ->retour au menu principal)\n",p->tab_joueur[i].pseudo);
+    choix = readInt(1,4);
     if (choix == 1)
     {
       printf("faite un choix entre 0 et 60");
@@ -266,6 +279,10 @@ else
             printf("impossible d'annuler"); //a mettre partout
         }
       }
+    if (choix == 4)
+    {
+        etat = false;
+    }
 }
       free(p->tab_joueur);
      free(p);
@@ -281,6 +298,9 @@ void lancer_bataille_UI(int nb_joueur,T_joueur *tab,bool charger)
     bool etat = true;
     int choix;
     int i = 0;
+    int index_joueur_modif;
+    int ancien_score = 0;
+    bool peut_annuler = false;
        if (charger)
     {
     p = charger_partie("sauvegarde.bin");
@@ -296,14 +316,17 @@ else
     {
         printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     }
-    printf("joueur %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder)\n",p->tab_joueur[i].pseudo);
-    choix = readInt(1,3);
+    printf("joueur %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder\n choix 3 ->annuler dernier coup\n choix 4 ->retour au menu principal)\n",p->tab_joueur[i].pseudo);
+    choix = readInt(1,4);
     if (choix == 1)
     {
       printf("faite un choix entre -3 et 3");
       int score = readInt(-3,3);
       if(point_valideBataille(score))
       {
+      index_joueur_modif = i;
+      ancien_score = p->tab_joueur[i].score;
+      peut_annuler = true;
       ajout_pointBataille(&p ->tab_joueur[i],score);
       }
       
@@ -329,6 +352,22 @@ else
      
       
     
+    if(choix == 3)
+    {
+        if(peut_annuler)
+        {
+            annuler_coup(p, &i, index_joueur_modif, ancien_score);
+            peut_annuler = false;
+            printf("dernier coup annuler");
+        }
+        else{
+            printf("impossible d'annuler");
+        }
+    }
+    if (choix == 4)
+    {
+        etat = false;
+    }
 }
       free(p->tab_joueur);
      free(p);
@@ -339,9 +378,9 @@ else
 
 
 
-void lancer_belote_UI(int nb_joueurs,T_joueur *tab)
+void lancer_belote_UI(int nb_joueurs,T_joueur *tab,bool charger)
 {
-    	if (nb_joueurs != 2){
+    	if (!charger && nb_joueurs != 2){
     		nb_joueurs = 2;
 		printf("il ne peut y avoir que deux equipes.\n ");
 		
@@ -355,27 +394,41 @@ void lancer_belote_UI(int nb_joueurs,T_joueur *tab)
         		free(pseudo);
     		}
 	}
-	T_partie *p = init_partieBelote(nb_joueurs, tab);
+	T_partie *p;
+	if (charger)
+	{
+	    p = charger_partie("sauvegarde.bin");
+	}
+	else
+	{
+	    p = init_partieBelote(nb_joueurs, tab);
+	}
 
     	bool etat = true;
     	int choix;
     	int i = 0;
+    	int index_joueur_modif;
+    	int ancien_score = 0;
+    	bool peut_annuler = false;
 	while(etat){
     
     		printf("score");
     		for(int j = 0; j < p->nb_joueurs ;j++ ){
     			printf("score equipe %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     		}
-    		printf("equipe %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
-    		choix = readInt(1,3);
+    		printf("equipe %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder\n choix 3 ->annuler dernier coup\n choix 4 ->retour au menu principal)\n",p->tab_joueur[i].pseudo);
+    		choix = readInt(1,4);
     		if (choix == 1){
       			printf("faite un choix entre 0 et 272");
 
-      			int score = readInt(0,2);
+      			int score = readInt(0,272);
 
       		
 
       			if(point_valideBelote(score)){
+      				index_joueur_modif = i;
+      				ancien_score = p->tab_joueur[i].score;
+      				peut_annuler = true;
       				ajout_pointBelote(&p ->tab_joueur[i],score);
       			}
       
@@ -390,37 +443,69 @@ void lancer_belote_UI(int nb_joueurs,T_joueur *tab)
         			i = 0;
       			}
     		}
+    if (choix == 2)
+    {
+        sauvegarder_partie(p,"sauvegarde.bin");
+        printf("partie sauvegarder");
+    }
+    if(choix == 3)
+    {
+        if(peut_annuler)
+        {
+            annuler_coup(p, &i, index_joueur_modif, ancien_score);
+            peut_annuler = false;
+            printf("dernier coup annuler");
+        }
+        else{
+            printf("impossible d'annuler");
+        }
+    }
+    if (choix == 4)
+    {
+        etat = false;
+    }
      	}
       	free(p->tab_joueur);
      	free(p);
 }
 
 
-void lancer_skyjo_UI(int nb_joueur,T_joueur *tab)
+void lancer_skyjo_UI(int nb_joueur,T_joueur *tab,bool charger)
 {
-    	T_partie *p = init_partieSkyjo(nb_joueur, tab);
+    	T_partie *p;
+    	if (charger)
+    	{
+    	    p = charger_partie("sauvegarde.bin");
+    	}
+    	else
+    	{
+    	    p = init_partieSkyjo(nb_joueur, tab);
+    	}
 
     	bool etat = true;
     	int choix;
     	int i = 0;
+    	int index_joueur_modif;
+    	int ancien_score = 0;
+    	bool peut_annuler = false;
 	while(etat){
     
     		printf("score");
     		for(int j = 0; j < p->nb_joueurs ;j++ ){
     			printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     		}
-    		printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
-    		choix = readInt(1,3);
+    		printf("joueur %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder\n choix 3 ->annuler dernier coup\n choix 4 ->retour au menu principal)\n",p->tab_joueur[i].pseudo);
+    		choix = readInt(1,4);
     		if (choix == 1){
       			printf("faite un choix entre -24 et 144");
 
       			
 
-      			if(a_gagnerBelote(&p ->tab_joueur[i])){
-      				printf("l'equipe %s a gagnée !\n",p->tab_joueur[i].pseudo);
-
       			int score = readInt(-24,144);
       			if(point_valideSkyjo(score)){
+      				index_joueur_modif = i;
+      				ancien_score = p->tab_joueur[i].score;
+      				peut_annuler = true;
       				ajout_pointSkyjo(&p ->tab_joueur[i],score);
       			}
       
@@ -436,52 +521,36 @@ void lancer_skyjo_UI(int nb_joueur,T_joueur *tab)
         			i = 0;
       			}
     		}
+    if (choix == 2)
+    {
+        sauvegarder_partie(p,"sauvegarde.bin");
+        printf("partie sauvegarder");
+    }
+    if(choix == 3)
+    {
+        if(peut_annuler)
+        {
+            annuler_coup(p, &i, index_joueur_modif, ancien_score);
+            peut_annuler = false;
+            printf("dernier coup annuler");
+        }
+        else{
+            printf("impossible d'annuler");
+        }
+    }
+    if (choix == 4)
+    {
+        etat = false;
+    }
      	}
       	free(p->tab_joueur);
      	free(p);
 }
-}
 
-void lancer_partie_charger_UI(int jeu)
-{
-    switch(jeu){
-        case BELOTE:
-        //lancer_belote_UI(nb_joueur, tab_joueur);
-        break;
-
-        case UNO:
-        //lancer_partieUno(nb_joueur, tab_joueur);
-        break;
-
-        case SKYJO:
-        //lancer_partieSkyjo(nb_joueur, tab_joueur);
-        break;
-
-        case BATAILLE:
-        lancer_bataille_UI(0,NULL,true);
-        break;
-
-        case TAROT:
-       // lancer_partieTarot(nb_joueur, tab_joueur);
-        break;
-
-        case JEU421:
-        lancer_421_UI(0,NULL,true);
-        break;
-
-        case FLECHETTES:
-        lancer_flechettes_UI(0,NULL,true);
-        break;
-        
-
-        default:
-        break;
-    }
-}
-
-void lancer_tarot_UI(int nb_joueur,T_joueur *tab)
+void lancer_tarot_UI(int nb_joueur,T_joueur *tab,bool charger)
 {
 	int score_win;
+	if (!charger){
 	printf("Choisissez votre score maximum: \n1) 500 \n2) 1000\n");
 	int ret= readInt(1,2);
 	if (ret == 1){
@@ -489,7 +558,16 @@ void lancer_tarot_UI(int nb_joueur,T_joueur *tab)
 	}else{
 		score_win = 1000;
 	}
-    	T_partie *p = init_partieTarot(nb_joueur, tab, score_win);
+	}
+    	T_partie *p;
+    	if (charger)
+    	{
+    	    p = charger_partie("sauvegarde.bin");
+    	}
+    	else
+    	{
+    	    p = init_partieTarot(nb_joueur, tab, score_win);
+    	}
         if (p == NULL) {
             printf("Impossible de lancer la partie.\n");
             return ;
@@ -497,19 +575,25 @@ void lancer_tarot_UI(int nb_joueur,T_joueur *tab)
     	bool etat = true;
     	int choix;
     	int i = 0;
+    	int index_joueur_modif;
+    	int ancien_score = 0;
+    	bool peut_annuler = false;
 	while(etat){
     
     		printf("score");
     		for(int j = 0; j < p->nb_joueurs ;j++ ){
     			printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     		}
-    		printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
-    		choix = readInt(1,3);
+    		printf("joueur %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder\n choix 3 ->annuler dernier coup\n choix 4 ->retour au menu principal)\n",p->tab_joueur[i].pseudo);
+    		choix = readInt(1,4);
     		if (choix == 1){
     			int max = 980 * (p->nb_joueurs -1);
       			printf("faite un choix entre %d et %d",-max,max);
       			int score = readInt(-max,max);
       			if(point_valideTarot(score, p->nb_joueurs)){
+      				index_joueur_modif = i;
+      				ancien_score = p->tab_joueur[i].score;
+      				peut_annuler = true;
       				ajout_pointTarot(&p ->tab_joueur[i],score);
       			}
       
@@ -524,18 +608,50 @@ void lancer_tarot_UI(int nb_joueur,T_joueur *tab)
         			i = 0;
       			}
     		}
+    if (choix == 2)
+    {
+        sauvegarder_partie(p,"sauvegarde.bin");
+        printf("partie sauvegarder");
+    }
+    if(choix == 3)
+    {
+        if(peut_annuler)
+        {
+            annuler_coup(p, &i, index_joueur_modif, ancien_score);
+            peut_annuler = false;
+            printf("dernier coup annuler");
+        }
+        else{
+            printf("impossible d'annuler");
+        }
+    }
+    if (choix == 4)
+    {
+        etat = false;
+    }
      	}
       	free(p->tab_joueur);
      	free(p);
 }
 
 
-void lancer_uno_UI(int nb_joueur,T_joueur *tab)
+void lancer_uno_UI(int nb_joueur,T_joueur *tab,bool charger)
 {
-    T_partie *p = init_partieUno(nb_joueur,tab);
+    T_partie *p;
+    if (charger)
+    {
+        p = charger_partie("sauvegarde.bin");
+    }
+    else
+    {
+        p = init_partieUno(nb_joueur,tab);
+    }
     bool etat = true;
     int choix;
     int i = 0;
+    int index_joueur_modif;
+    int ancien_score = 0;
+    bool peut_annuler = false;
     while(etat)
     {
     printf("score");
@@ -543,14 +659,17 @@ void lancer_uno_UI(int nb_joueur,T_joueur *tab)
     {
         printf("score joueur %s -> %d\n",p ->tab_joueur[j].pseudo,p->tab_joueur[j].score);
     }
-    printf("joueur %s,faite votre choix (choix 1 ->ajouter point)\n",p->tab_joueur[i].pseudo);
-    choix = readInt(1,3);
+    printf("joueur %s,faite votre choix (choix 1 ->ajouter point\n choix 2 ->sauvegarder\n choix 3 ->annuler dernier coup\n choix 4 ->retour au menu principal)\n",p->tab_joueur[i].pseudo);
+    choix = readInt(1,4);
     if (choix == 1)
     {
       printf("faite un choix entre 0 et 1236");
       int score = readInt(0,1236);
       if(point_valideUno(score))
       {
+      index_joueur_modif = i;
+      ancien_score = p->tab_joueur[i].score;
+      peut_annuler = true;
       ajout_pointUno(&p ->tab_joueur[i],score);
       }
       
@@ -568,6 +687,27 @@ void lancer_uno_UI(int nb_joueur,T_joueur *tab)
       }
       
     }
+    if (choix == 2)
+    {
+        sauvegarder_partie(p,"sauvegarde.bin");
+        printf("partie sauvegarder");
+    }
+    if(choix == 3)
+    {
+        if(peut_annuler)
+        {
+            annuler_coup(p, &i, index_joueur_modif, ancien_score);
+            peut_annuler = false;
+            printf("dernier coup annuler");
+        }
+        else{
+            printf("impossible d'annuler");
+        }
+    }
+    if (choix == 4)
+    {
+        etat = false;
+    }
 }
       free(p->tab_joueur);
      free(p);
@@ -576,21 +716,58 @@ void lancer_uno_UI(int nb_joueur,T_joueur *tab)
 }
 
 
+void lancer_partie_charger_UI(int jeu)
+{
+    switch(jeu){
+        case BELOTE:
+        lancer_belote_UI(0,NULL,true);
+        break;
+
+        case UNO:
+        lancer_uno_UI(0,NULL,true);
+        break;
+
+        case SKYJO:
+        lancer_skyjo_UI(0,NULL,true);
+        break;
+
+        case BATAILLE:
+        lancer_bataille_UI(0,NULL,true);
+        break;
+
+        case TAROT:
+        lancer_tarot_UI(0,NULL,true);
+        break;
+
+        case JEU421:
+        lancer_421_UI(0,NULL,true);
+        break;
+
+        case FLECHETTES:
+        lancer_flechettes_UI(0,NULL,true);
+        break;
+        
+
+        default:
+        break;
+    }
+}
+
 void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
 {
     switch(jeu){
         case 3:
 
-        //lancer_partieBelote_UI(nb_joueur, tab_joueur);
+        lancer_belote_UI(nb_joueur, tab_joueur,false);
 
         break;
 
         case 1:
-        //lancer_partieUno_UI(nb_joueur, tab_joueur);
+        lancer_uno_UI(nb_joueur, tab_joueur,false);
         break;
 
         case 6:
-        //lancer_partieSkyjo_UI(nb_joueur, tab_joueur);
+        lancer_skyjo_UI(nb_joueur, tab_joueur,false);
         break;
 
         case 2:
@@ -600,7 +777,7 @@ void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
         break;
 
         case 5:
-       // lancer_partieTarot_UI(nb_joueur, tab_joueur);
+        lancer_tarot_UI(nb_joueur, tab_joueur,false);
         break;
 
         case 7:
@@ -623,37 +800,37 @@ void lancer_partie_UI(int jeu, int nb_joueur,T_joueur *tab_joueur)
 
 int main(void){
     int n = choix_jeux_UI();
+    while (n != 9)
+    {
     if (n == 8)
     {
         T_partie *p = charger_partie("sauvegarde.bin");
         if (p == NULL) {
             printf("Aucune sauvegarde trouvee.\n");
         }
+        else
+        {
         int jeu = p->jeu;
+        free(p->tab_joueur);
+        free(p);
         lancer_partie_charger_UI(jeu); 
+        }
     }
     else
     {
 
     int nb_joueurs = init_nombre_joueur_UI();
 
-    printf("%d",n);
-
     T_joueur *tab = init_pseudo_joueur_UI(nb_joueurs);
 
     lancer_partie_UI(n,nb_joueurs,tab);
+
+    free(tab);
+    }
+    
+    n = choix_jeux_UI();
     }
 
-    /*
-    T_joueur *tab_joueurs = init_pseudo_joueur_UI(nb_joueurs);
-
-    for(int i = 0; i < nb_joueurs; i++)
-    {
-        printf(" nom[%d] : %s\n",i,tab_joueurs[i].pseudo);
-    }
-        */
-
-   // LancerPartie(jeu, nb_joueur, tab_jueur);
     return 0;
    
 }

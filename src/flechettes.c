@@ -17,7 +17,7 @@ T_partie *init_partieFlechettes(int nb_joueurs,T_joueur *tab_joueur)
    {
     
     partie ->tab_joueur[i] = tab_joueur[i];
-    partie ->tab_joueur[i].score = 360;
+    partie ->tab_joueur[i].score = 501;
         
    }
    return partie;

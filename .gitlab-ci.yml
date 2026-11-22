@@ -23,7 +23,6 @@ test:
     - apt update
     - apt install cmake -y
     - ctest --test-dir build --output-on-failure
-    - ./build/assistant_jeu
 
 deploy:
   stage: deploy

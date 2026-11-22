@@ -43,7 +43,7 @@ int gagnant_skyjo(T_partie *partie)
 {
 	bool fin =false;
 	for (int i = 0; i < partie->nb_joueurs;  i ++){
-		if (partie->tab_joueur[i].score >= 100){
+		if (partie->tab_joueur[i].score > 100){
 			fin = true;
 		}
 	}
