@@ -51,6 +51,9 @@ T_historique *charger_historique(const char *nomfichier){
 } 
 
 void free_historique(T_historique *h){
+	if (h == NULL){
+		return;
+	}
 	for (int i = 0; i < h->nb_parties; i++){
 		free(h->parties[i].tab_joueur);
 	}
